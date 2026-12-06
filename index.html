@@ -14,31 +14,86 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 14px 40px;
+      padding: 16px 14px 48px;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
     }
     .topbar {
-      width: 100%;
-      max-width: 460px;
       background: #1e293b;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    .title { font-size: 18px; font-weight: 700; }
-    .saldo-box { text-align: right; }
-    .saldo-label { font-size: 12px; color: #94a3b8; }
-    .saldo-val { font-size: 16px; font-weight: 700; color: #38bdf8; }
+    .title { font-size: 18px; font-weight: 800; }
+    .stats { display: flex; gap: 14px; text-align: right; }
+    .stat-label { font-size: 11px; color: #94a3b8; }
+    .stat-val { font-size: 15px; font-weight: 800; }
+    .spin-val { color: #fde047; }
+    .saldo-val { color: #38bdf8; }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sec-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sec-btn.primary {
+      background: #0284c7;
+      border-color: #0ea5e9;
+    }
+
+    .bet-box {
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .bet-title { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+    .bet-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .bet-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bet-btn.active {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #4ade80;
+    }
+
     .wheel-wrap {
       position: relative;
-      width: 300px;
-      height: 300px;
+      width: 290px;
+      height: 290px;
+      margin: 0 auto 20px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 24px;
     }
     .pointer {
       position: absolute;
@@ -56,78 +111,375 @@
       border-radius: 50%;
       box-shadow: 0 10px 30px rgba(0,0,0,0.45);
     }
+
     .spin-btn {
       background: #22c55e;
       color: #052e16;
       border: none;
       border-radius: 12px;
-      padding: 14px 28px;
+      padding: 14px 24px;
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
       width: 100%;
-      max-width: 300px;
     }
-    .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .spin-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .result {
-      margin-top: 16px;
+      margin-top: 14px;
       min-height: 28px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #fde047;
       text-align: center;
     }
+
+    .panel {
+      display: none;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .panel.show { display: block; }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .panel-title { font-size: 15px; font-weight: 800; }
+    .close-btn {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pkg-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .pkg-card.active {
+      border-color: #38bdf8;
+      background: #082f49;
+    }
+    .pkg-spin { font-weight: 800; font-size: 14px; color: #fde047; }
+    .pkg-price { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+    .qris-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .qris-box img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 6px;
+    }
+    .note-txt { font-size: 12px; color: #94a3b8; line-height: 1.45; margin-top: 8px; }
+    input, select {
+      width: 100%;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .submit-btn {
+      width: 100%;
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .history-box {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #cbd5e1;
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+    .history-item { padding: 4px 0; border-bottom: 1px solid #1e293b; }
+    .history-item:last-child { border-bottom: none; }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="title">Roda Undian</div>
-    <div class="saldo-box">
-      <div class="saldo-label">Saldo Anda</div>
-      <div class="saldo-val" id="saldoText">Rp0</div>
+  <div class="container">
+    <div class="topbar">
+      <div class="title">Roda Undian</div>
+      <div class="stats">
+        <div>
+          <div class="stat-label">Saldo Spin</div>
+          <div class="stat-val spin-val" id="spinSaldoText">Rp0</div>
+        </div>
+        <div>
+          <div class="stat-label">Saldo Hadiah</div>
+          <div class="stat-val saldo-val" id="hadiahSaldoText">Rp0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button class="sec-btn primary" onclick="togglePanel('qrisPanel')">Beli Spin (QRIS)</button>
+      <button class="sec-btn" onclick="togglePanel('wdPanel')">Tarik Saldo</button>
+    </div>
+
+    <div class="bet-box">
+      <div class="bet-title">Pilih Bet per Putaran</div>
+      <div class="bet-options">
+        <button class="bet-btn active" data-bet="5000" onclick="selectBet(5000, this)">Rp5.000</button>
+        <button class="bet-btn" data-bet="10000" onclick="selectBet(10000, this)">Rp10.000</button>
+        <button class="bet-btn" data-bet="25000" onclick="selectBet(25000, this)">Rp25.000</button>
+      </div>
+    </div>
+
+    <div class="wheel-wrap">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="600" height="600"></canvas>
+    </div>
+
+    <button class="spin-btn" id="spinBtn" onclick="spinWheel()">PUTAR RODA</button>
+    <div class="result" id="resultText"></div>
+
+    <!-- Panel Beli Spin via QRIS -->
+    <div class="panel" id="qrisPanel">
+      <div class="panel-head">
+        <div class="panel-title">Beli Saldo Spin via QRIS</div>
+        <button class="close-btn" onclick="togglePanel('qrisPanel')">Tutup</button>
+      </div>
+      <div class="pkg-grid" id="pkgGrid"></div>
+      <div class="qris-box">
+        <!-- Ganti src dengan URL atau nama file gambar QRIS Anda -->
+        <img id="qrisImg" src="https://placehold.co/260x260?text=QRIS+ANDA" alt="QRIS Pembayaran" />
+        <div class="note-txt" id="qrisInfo"></div>
+      </div>
+      <input type="text" id="payerRef" placeholder="Nama pengirim / catatan transfer (opsional)" />
+      <button class="submit-btn" onclick="confirmQrisPayment()">Saya Sudah Bayar (Masuk ke Saldo Spin)</button>
+      <div class="note-txt">
+        Catatan: Pada mode statis tanpa server, konfirmasi top-up masih bersifat simulasi/manual. Untuk transaksi dana asli yang aman, hubungkan ke backend.
+      </div>
+    </div>
+
+    <!-- Panel Tarik Saldo -->
+    <div class="panel" id="wdPanel">
+      <div class="panel-head">
+        <div class="panel-title">Tarik Saldo Hadiah</div>
+        <button class="close-btn" onclick="togglePanel('wdPanel')">Tutup</button>
+      </div>
+      <select id="wdMethod">
+        <option value="DANA">DANA</option>
+        <option value="OVO">OVO</option>
+        <option value="GoPay">GoPay</option>
+        <option value="Bank Transfer">Transfer Bank</option>
+      </select>
+      <input type="text" id="wdAccount" placeholder="Nomor HP / Nomor Rekening tujuan" />
+      <input type="text" id="wdName" placeholder="Nama pemilik akun" />
+      <input type="number" id="wdAmount" placeholder="Nominal penarikan (Min. Rp20.000)" min="20000" step="1000" />
+      <button class="submit-btn" onclick="submitWithdraw()">Ajukan Penarikan</button>
+      <div class="note-txt">
+        Minimal penarikan Rp20.000. Pencairan dana sungguhan diproses oleh pengelola sesuai saldo yang masuk.
+      </div>
+    </div>
+
+    <div class="history-box" id="historyBox">
+      <div class="history-item">Riwayat aktivitas akan muncul di sini.</div>
     </div>
   </div>
 
-  <div class="wheel-wrap">
-    <div class="pointer"></div>
-    <canvas id="wheel" width="600" height="600"></canvas>
-  </div>
-
-  <button class="spin-btn" id="spinBtn" onclick="spinWheel()">PUTAR RODA</button>
-  <div class="result" id="resultText"></div>
-
   <script>
-    const items = [
-      { label: "Hadiah A", value: 1000, color: "#ef4444" },
-      { label: "Hadiah B", value: 500, color: "#3b82f6" },
-      { label: "Hadiah C", value: 200, color: "#eab308" },
-      { label: "Hadiah D", value: 100, color: "#a855f7" },
-      { label: "Hadiah E", value: 2000, color: "#14b8a6" },
-      { label: "Hadiah F", value: 100, color: "#f97316" }
+    const packages = [
+      { label: "Paket A", amount: 10000 },
+      { label: "Paket B", amount: 25000 },
+      { label: "Paket C", amount: 50000 }
     ];
+
+    // multiplier = pengali terhadap bet pemain
+    // weight = bobot peluang jatuh (target total payout ~30% dari bet, porsi bandar ~70%)
+    const slices = [
+      { label: "Zonk", multiplier: 0, bonusBet: 0, weight: 55, color: "#ef4444" },
+      { label: "0,2x Bet", multiplier: 0.2, bonusBet: 0, weight: 22, color: "#3b82f6" },
+      { label: "0,5x Bet", multiplier: 0.5, bonusBet: 0, weight: 12, color: "#eab308" },
+      { label: "1,5x Bet", multiplier: 1.5, bonusBet: 0, weight: 5, color: "#a855f7" },
+      { label: "2x Bet", multiplier: 2.0, bonusBet: 0, weight: 3, color: "#14b8a6" },
+      { label: "Free 1x Bet", multiplier: 0, bonusBet: 1, weight: 3, color: "#f97316" }
+    ];
+
+    const MIN_WITHDRAW = 20000;
+
+    let saldoSpin = 0;
+    let saldoHadiah = 0;
+    let currentBet = 5000;
+    let selectedPkgIdx = 0;
+    let currentAngle = 0;
+    let spinning = false;
 
     const canvas = document.getElementById("wheel");
     const ctx = canvas.getContext("2d");
     const spinBtn = document.getElementById("spinBtn");
     const resultText = document.getElementById("resultText");
-    const saldoText = document.getElementById("saldoText");
-
-    let saldo = 0;
-    let currentAngle = 0;
-    let spinning = false;
+    const spinSaldoText = document.getElementById("spinSaldoText");
+    const hadiahSaldoText = document.getElementById("hadiahSaldoText");
+    const historyBox = document.getElementById("historyBox");
 
     function formatRp(num) {
-      return "Rp" + num.toLocaleString("id-ID");
+      return "Rp" + Math.round(Number(num)).toLocaleString("id-ID");
+    }
+
+    function addHistory(text) {
+      const time = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      const row = document.createElement("div");
+      row.className = "history-item";
+      row.textContent = "[" + time + "] " + text;
+      if (historyBox.children.length === 1 && historyBox.children[0].textContent.includes("Riwayat aktivitas")) {
+        historyBox.innerHTML = "";
+      }
+      historyBox.prepend(row);
+    }
+
+    function updateHud() {
+      spinSaldoText.textContent = formatRp(saldoSpin);
+      hadiahSaldoText.textContent = formatRp(saldoHadiah);
+      const canSpin = !spinning && saldoSpin >= currentBet;
+      spinBtn.disabled = !canSpin;
+      spinBtn.textContent = saldoSpin >= currentBet
+        ? "PUTAR RODA (" + formatRp(currentBet) + ")"
+        : "SALDO SPIN KURANG - BELI VIA QRIS";
+    }
+
+    function selectBet(bet, el) {
+      if (spinning) return;
+      currentBet = bet;
+      document.querySelectorAll(".bet-btn").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+      updateHud();
+    }
+
+    function togglePanel(id) {
+      const target = document.getElementById(id);
+      const willShow = !target.classList.contains("show");
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("show"));
+      if (willShow) target.classList.add("show");
+    }
+
+    function renderPackages() {
+      const pkgGrid = document.getElementById("pkgGrid");
+      pkgGrid.innerHTML = "";
+      packages.forEach((pkg, idx) => {
+        const card = document.createElement("div");
+        card.className = "pkg-card" + (idx === selectedPkgIdx ? " active" : "");
+        card.innerHTML = `<div class="pkg-spin">${pkg.label}</div><div class="pkg-price">${formatRp(pkg.amount)}</div>`;
+        card.onclick = () => {
+          selectedPkgIdx = idx;
+          renderPackages();
+          updateQrisInfo();
+        };
+        pkgGrid.appendChild(card);
+      });
+      updateQrisInfo();
+    }
+
+    function updateQrisInfo() {
+      const pkg = packages[selectedPkgIdx];
+      document.getElementById("qrisInfo").textContent =
+        pkg.label + " — Nominal bayar QRIS: " + formatRp(pkg.amount) + " (masuk ke Saldo Spin)";
+    }
+
+    function confirmQrisPayment() {
+      const pkg = packages[selectedPkgIdx];
+      const ref = document.getElementById("payerRef").value.trim();
+      saldoSpin += pkg.amount;
+      updateHud();
+      addHistory("Top-up QRIS +" + formatRp(pkg.amount) + (ref ? " | Ref: " + ref : ""));
+      resultText.textContent = "Saldo Spin bertambah +" + formatRp(pkg.amount) + "!";
+      document.getElementById("payerRef").value = "";
+      togglePanel("qrisPanel");
+    }
+
+    function submitWithdraw() {
+      const method = document.getElementById("wdMethod").value;
+      const account = document.getElementById("wdAccount").value.trim();
+      const owner = document.getElementById("wdName").value.trim();
+      const amount = Number(document.getElementById("wdAmount").value);
+
+      if (!account || !owner) {
+        alert("Isi nomor tujuan dan nama pemilik akun terlebih dahulu.");
+        return;
+      }
+      if (!amount || amount < MIN_WITHDRAW) {
+        alert("Minimal penarikan adalah " + formatRp(MIN_WITHDRAW) + ".");
+        return;
+      }
+      if (amount > saldoHadiah) {
+        alert("Saldo hadiah tidak mencukupi.");
+        return;
+      }
+
+      saldoHadiah -= amount;
+      updateHud();
+      addHistory("Tarik " + formatRp(amount) + " ke " + method + " (" + account + " - " + owner + ")");
+      resultText.textContent = "Permintaan tarik " + formatRp(amount) + " diajukan.";
+      document.getElementById("wdAccount").value = "";
+      document.getElementById("wdName").value = "";
+      document.getElementById("wdAmount").value = "";
+      togglePanel("wdPanel");
+    }
+
+    function pickWeightedSliceIndex() {
+      const totalWeight = slices.reduce((sum, s) => sum + s.weight, 0);
+      let r = Math.random() * totalWeight;
+      for (let i = 0; i < slices.length; i++) {
+        r -= slices[i].weight;
+        if (r <= 0) return i;
+      }
+      return slices.length - 1;
+    }
+
+    function getTargetAngleForIndex(targetIdx) {
+      const sliceArc = (Math.PI * 2) / slices.length;
+      const sliceCenterLocal = targetIdx * sliceArc + sliceArc / 2;
+      const pointerAngle = Math.PI * 1.5;
+      const desiredMod = ((pointerAngle - sliceCenterLocal) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const currentMod = ((currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      let delta = desiredMod - currentMod;
+      if (delta < 0) delta += Math.PI * 2;
+      const extraSpins = 5 + Math.floor(Math.random() * 3);
+      return currentAngle + extraSpins * Math.PI * 2 + delta;
     }
 
     function drawWheel() {
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
       const r = cx - 8;
-      const slice = (Math.PI * 2) / items.length;
+      const slice = (Math.PI * 2) / slices.length;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      items.forEach((item, i) => {
+      slices.forEach((item, i) => {
         const start = currentAngle + i * slice;
         const end = start + slice;
 
@@ -143,20 +495,21 @@
         ctx.rotate(start + slice / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 24px system-ui, sans-serif";
-        ctx.fillText(item.label, r - 24, 8);
+        ctx.font = "bold 22px system-ui, sans-serif";
+        ctx.fillText(item.label, r - 22, 8);
         ctx.restore();
       });
     }
 
     function spinWheel() {
-      if (spinning) return;
+      if (spinning || saldoSpin < currentBet) return;
       spinning = true;
-      spinBtn.disabled = true;
-      resultText.textContent = "Memutar...";
+      saldoSpin -= currentBet;
+      updateHud();
+      resultText.textContent = "Memutar roda...";
 
-      const extraSpins = 5 + Math.random() * 4;
-      const targetAngle = currentAngle + extraSpins * Math.PI * 2;
+      const chosenIdx = pickWeightedSliceIndex();
+      const targetAngle = getTargetAngleForIndex(chosenIdx);
       const duration = 3200;
       const startTime = performance.now();
       const startAngle = currentAngle;
@@ -171,23 +524,30 @@
         if (t < 1) {
           requestAnimationFrame(animate);
         } else {
-          const slice = (Math.PI * 2) / items.length;
-          const pointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-          const idx = Math.floor(pointerAngle / slice) % items.length;
-          const won = items[idx];
+          const won = slices[chosenIdx];
+          const cashWon = Math.round(currentBet * won.multiplier);
+          const spinRefund = won.bonusBet * currentBet;
 
-          saldo += won.value;
-          saldoText.textContent = formatRp(saldo);
-          resultText.textContent = "Hasil: " + won.label + " (+" + formatRp(won.value) + ")";
+          saldoHadiah += cashWon;
+          saldoSpin += spinRefund;
+
+          let msg = "Hasil: " + won.label;
+          if (cashWon > 0) msg += " (+" + formatRp(cashWon) + " ke Saldo Hadiah)";
+          if (spinRefund > 0) msg += " (+" + formatRp(spinRefund) + " ke Saldo Spin)";
+
+          resultText.textContent = msg;
+          addHistory("Bet " + formatRp(currentBet) + " -> " + msg.replace("Hasil: ", ""));
           spinning = false;
-          spinBtn.disabled = false;
+          updateHud();
         }
       }
 
       requestAnimationFrame(animate);
     }
 
+    renderPackages();
     drawWheel();
+    updateHud();
   </script>
 </body>
 </html>
