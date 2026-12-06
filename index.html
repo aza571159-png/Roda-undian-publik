@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roda Undian Berhadiah</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; text-align: center; }
+    .sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 16px; text-align: center; }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .pill {
+      background: #1e293b; border: 1px solid #334155;
+      padding: 8px 12px; border-radius: 999px; font-size: 0.85rem;
+    }
+    select, button {
+      border: none; border-radius: 10px; padding: 10px 14px;
+      font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    }
+    select { background: #1e293b; color: #f8fafc; border: 1px solid #475569; }
+    .btn-spin { background: #22c55e; color: #052e16; }
+    .btn-spin:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-reset { background: #334155; color: #f8fafc; }
+    .wheel-wrap {
+      position: relative; width: 310px; max-width: 90vw; aspect-ratio: 1 / 1;
+      margin: 10px auto 18px;
+    }
+    .pointer {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; z-index: 10;
+      border-left: 14px solid transparent; border-right: 14px solid transparent;
+      border-top: 26px solid #facc15;
+    }
+    .wheel {
+      width: 100%; height: 100%; border-radius: 50%;
+      border: 6px solid #facc15;
+      position: relative; overflow: hidden;
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      background: conic-gradient(
+        #1e293b 0deg 30deg, #273549 30deg 60deg,
+        #1e293b 60deg 90deg, #273549 90deg 120deg,
+        #1e293b 120deg 150deg, #273549 150deg 180deg,
+        #1e293b 180deg 210deg, #273549 210deg 240deg,
+        #1e293b 240deg 270deg, #273549 270deg 300deg,
+        #1e293b 300deg 330deg, #273549 330deg 360deg
+      );
+    }
+    .slot {
+      position: absolute; inset: 0;
+      display: flex; justify-content: center; align-items: flex-start;
+      padding-top: 14px;
+    }
+    .box {
+      width: 44px; height: 44px; border-radius: 8px;
+      background: #eab308; color: #1e293b;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .box.open {
+      background: #f8fafc; color: #0f172a;
+      transform: scale(1.12);
+    }
+    .result {
+      max-width: 420px; width: 100%;
+      background: #1e293b; border: 1px solid #334155;
+      border-radius: 14px; padding: 14px; text-align: center;
+      min-height: 68px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .result strong { color: #fde047; font-size: 1.05rem; }
+  </style>
+</head>
+<body>
+  <h1>Roda Undian Berhadiah</h1>
+  <div class="sub">Pilih pengali lalu tekan Putar untuk membuka kotak hadiah</div>
+
+  <div class="bar">
+    <div class="pill">Putaran Gratis: <span id="freeSpins">∞</span></div>
+    <div class="pill">Total Menang: <span id="winCount">0</span></div>
+  </div>
+
+  <div class="bar">
+    <label for="mult" class="pill" style="padding:4px 10px;">
+      Pengali:
+      <select id="mult">
+        <option value="1">x1</option>
+        <option value="2">x2</option>
+        <option value="3">x3</option>
+        <option value="4">x4</option>
+        <option value="5">x5</option>
+        <option value="6">x6</option>
+        <option value="7">x7</option>
+        <option value="8">x8</option>
+        <option value="9">x9</option>
+        <option value="10">x10</option>
+      </select>
+    </label>
+    <button id="spinBtn" class="btn-spin">Putar</button>
+    <button id="resetBtn" class="btn-reset">Reset</button>
+  </div>
+
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <div id="wheel" class="wheel"></div>
+  </div>
+
+  <div id="resultBox" class="result">
+    <div>Kotak hadiah masih tertutup. Siap diputar!</div>
+  </div>
+
+  <script>
+    const PRIZES = ["Untin", "Kijok", "Sipit", "Mirip si Bakwan", "Goya"];
+    const SEGMENTS = 12;
+    const STEP = 360 / SEGMENTS;
+
+    const wheelEl = document.getElementById("wheel");
+    const spinBtn = document.getElementById("spinBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const multEl = document.getElementById("mult");
+    const resultBox = document.getElementById("resultBox");
+    const winCountEl = document.getElementById("winCount");
+
+    let currentDeg = 0;
+    let spinning = false;
+    let winCount = 0;
+    const boxes = [];
+
+    function buildWheel() {
+      wheelEl.innerHTML = "";
+      boxes.length = 0;
+      for (let i = 0; i < SEGMENTS; i++) {
+        const slot = document.createElement("div");
+        slot.className = "slot";
+        slot.style.transform = `rotate(${i * STEP + STEP / 2}deg)`;
+
+        const box = document.createElement("div");
+        box.className = "box";
+        box.textContent = "?";
+        box.dataset.prize = "";
+
+        slot.appendChild(box);
+        wheelEl.appendChild(slot);
+        boxes.push(box);
+      }
+    }
+
+    function speakID(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "id-ID";
+      utter.rate = 1;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function spin() {
+      if (spinning) return;
+      spinning = true;
+      spinBtn.disabled = true;
+
+      const idx = Math.floor(Math.random() * SEGMENTS);
+      const prize = PRIZES[Math.floor(Math.random() * PRIZES.length)];
+      const mult = Number(multEl.value) || 1;
+
+      const centerAngle = idx * STEP + STEP / 2;
+      const targetMod = (360 - (centerAngle % 360)) % 360;
+      const currentMod = currentDeg % 360;
+      let delta = targetMod - currentMod;
+      if (delta < 0) delta += 360;
+      currentDeg += 360 * 5 + delta;
+
+      wheelEl.style.transform = `rotate(${currentDeg}deg)`;
+
+      setTimeout(() => {
+        const box = boxes[idx];
+        box.classList.add("open");
+        box.textContent = prize.slice(0, 3).toUpperCase();
+        winCount += mult;
+        winCountEl.textContent = winCount;
+
+        const msg = `Selamat! Kotak terbuka dan mendapatkan ${prize}, pengali kali ${mult}!`;
+        resultBox.innerHTML = `<strong>${prize}</strong><div>Pengali x${mult} • Putaran gratis terus aktif</div>`;
+        speakID(msg);
+
+        spinning = false;
+        spinBtn.disabled = false;
+      }, 4100);
+    }
+
+    function resetGame() {
+      spinning = false;
+      spinBtn.disabled = false;
+      currentDeg = 0;
+      winCount = 0;
+      winCountEl.textContent = "0";
+      wheelEl.style.transition = "none";
+      wheelEl.style.transform = "rotate(0deg)";
+      buildWheel();
+      requestAnimationFrame(() => {
+        wheelEl.style.transition = "transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)";
+      });
+      resultBox.innerHTML = `<div>Permainan direset. Semua kotak kembali tertutup!</div>`;
+      speakID("Permainan telah direset.");
+    }
+
+    resetBtn.addEventListener("click", resetGame);
+    spinBtn.addEventListener("click", spin);
+    buildWheel();
+  </script>
+</body>
+</html>
