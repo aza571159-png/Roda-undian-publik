@@ -3,110 +3,191 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roda Undian Saldo</title>
+  <title>Roda Undian</title>
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-soft: #273549;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-dark: #d97706;
-      --success: #22c55e;
-      --border: rgba(255, 255, 255, 0.1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 460px;
+      margin: 0;
+      min-height: 100vh;
+      background: #0f172a;
+      color: #f8fafc;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      align-items: center;
+      padding: 20px 14px 40px;
     }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .header {
+    .topbar {
+      width: 100%;
+      max-width: 460px;
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      margin-bottom: 24px;
     }
-
-    .title {
-      font-size: 18px;
-      font-weight: 700;
+    .title { font-size: 18px; font-weight: 700; }
+    .saldo-box { text-align: right; }
+    .saldo-label { font-size: 12px; color: #94a3b8; }
+    .saldo-val { font-size: 16px; font-weight: 700; color: #38bdf8; }
+    .wheel-wrap {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
     }
-
-    .subtitle {
-      font-size: 12px;
-      color: var(--muted);
+    .pointer {
+      position: absolute;
+      top: -12px;
+      z-index: 10;
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid #facc15;
     }
-
-    .saldo-box {
-      background: var(--card-soft);
-      padding: 10px 14px;
+    canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .spin-btn {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
       border-radius: 12px;
-      text-align: right;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      max-width: 300px;
     }
-
-    .saldo-label {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .saldo-nilai {
+    .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .result {
+      margin-top: 16px;
+      min-height: 28px;
       font-size: 16px;
       font-weight: 700;
-      color: var(--success);
+      color: #fde047;
+      text-align: center;
     }
-
-    .wheel-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-   }
-</style>
+  </style>
 </head>
 <body>
-  <div class="app">
-    <div class="card">
-      <div class="header">
-        <div>
-          <div class="title">Roda Undian Saldo</div>
-          <div class="subtitle">Hadiah transparan, Zonk & Rp100 tersembunyi (?)</div>
-        </div>
-        <div class="saldo-box">
-          <div class="saldo-label">Saldo Anda</div>
-          <div class="saldo-nilai" id="saldoDisplay">Rp0</div>
-        </div>
-      </div>
+  <div class="topbar">
+    <div class="title">Roda Undian</div>
+    <div class="saldo-box">
+      <div class="saldo-label">Saldo Anda</div>
+      <div class="saldo-val" id="saldoText">Rp0</div>
     </div>
   </div>
+
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="600" height="600"></canvas>
+  </div>
+
+  <button class="spin-btn" id="spinBtn" onclick="spinWheel()">PUTAR RODA</button>
+  <div class="result" id="resultText"></div>
+
+  <script>
+    const items = [
+      { label: "Hadiah A", value: 1000, color: "#ef4444" },
+      { label: "Hadiah B", value: 500, color: "#3b82f6" },
+      { label: "Hadiah C", value: 200, color: "#eab308" },
+      { label: "Hadiah D", value: 100, color: "#a855f7" },
+      { label: "Hadiah E", value: 2000, color: "#14b8a6" },
+      { label: "Hadiah F", value: 100, color: "#f97316" }
+    ];
+
+    const canvas = document.getElementById("wheel");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const resultText = document.getElementById("resultText");
+    const saldoText = document.getElementById("saldoText");
+
+    let saldo = 0;
+    let currentAngle = 0;
+    let spinning = false;
+
+    function formatRp(num) {
+      return "Rp" + num.toLocaleString("id-ID");
+    }
+
+    function drawWheel() {
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 8;
+      const slice = (Math.PI * 2) / items.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      items.forEach((item, i) => {
+        const start = currentAngle + i * slice;
+        const end = start + slice;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = item.color;
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 24px system-ui, sans-serif";
+        ctx.fillText(item.label, r - 24, 8);
+        ctx.restore();
+      });
+    }
+
+    function spinWheel() {
+      if (spinning) return;
+      spinning = true;
+      spinBtn.disabled = true;
+      resultText.textContent = "Memutar...";
+
+      const extraSpins = 5 + Math.random() * 4;
+      const targetAngle = currentAngle + extraSpins * Math.PI * 2;
+      const duration = 3200;
+      const startTime = performance.now();
+      const startAngle = currentAngle;
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - t, 3);
+        currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
+        drawWheel();
+
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          const slice = (Math.PI * 2) / items.length;
+          const pointerAngle = (Math.PI * 1.5 - (currentAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(pointerAngle / slice) % items.length;
+          const won = items[idx];
+
+          saldo += won.value;
+          saldoText.textContent = formatRp(saldo);
+          resultText.textContent = "Hasil: " + won.label + " (+" + formatRp(won.value) + ")";
+          spinning = false;
+          spinBtn.disabled = false;
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    drawWheel();
+  </script>
 </body>
 </html>
- 
