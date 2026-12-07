@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roda Undian Jelang Tahun Baru</title>
+  <style>
+    :root {
+      --bg-dark: #0b0f1d;
+      --bg-card: #151c32;
+      --bg-card-2: #1c2541;
+      --gold: #f5c542;
+      --gold-light: #ffe28a;
+      --red: #e63946;
+      --green: #2ec4b6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(245, 197, 66, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1d2747 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 40px;
+    }
+
+    .header {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(245,197,66,0.16), rgba(230,57,70,0.16));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 14px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge-ny {
+      display: inline-block;
+      background: rgba(245, 197, 66, 0.2);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(245, 197, 66, 0.35);
+      line-height: 1.25;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .owner-trigger {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .wheel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin: 8px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 15px solid transparent;
+      border-right: 15px solid transparent;
+      border-top: 28px solid var(--red);
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+      z-index: 10;
+    }
+
+    canvas#wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid var(--gold);
+      box-shadow: 0 0 25px rgba(245, 197, 66, 0.35);
+      transition: transform 4.5s cubic-bezier(0.14, 0.85, 0.22, 1);
+    }
+
+    .center-hub {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light), var(--gold));
+      border: 4px solid #151c32;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 12px;
+      color: #151c32;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f5c542, #e09f1f);
+      color: #111827;
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(245, 197, 66, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #2ec4b6, #1b9aaa);
+      color: #07191e;
+      border: none;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #0b0f1d;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #0b0f1d;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .plat-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: #0b0f1d;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .plat-btn.active {
+      border-color: var(--gold);
+      background: rgba(245, 197, 66, 0.18);
+      color: var(--gold-light);
+    }
+
+    .info-box {
+      background: rgba(46, 196, 182, 0.1);
+      border: 1px solid rgba(46, 196, 182, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #d1fae5;
+    }
+
+    .warn-box {
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--gold-light);
+    }
+
+    .qris-box {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qris-box img {
+      max-width: 220px;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .guide-list {
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .history-item {
+      background: #0b0f1d;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .status-pending {
+      background: rgba(245, 197, 66, 0.2);
+      color: var(--gold-light);
+    }
+
+    .status-success {
+      background: rgba(46, 196, 182, 0.2);
+      color: #5eead4;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <div class="header">
+      <button class="owner-trigger" onclick="openOwnerModal()">⚙️ Bandar</button>
+      <div class="badge-ny">✨ SPESIAL EDISI AKHIR TAHUN ✨</div>
+      <h1>Roda Undian Jelang Tahun Baru</h1>
+      <p>20 Kolom Hadiah Hingga Rp1.000.000 • 10 Spin Gratis Pertama!</p>
+    </div>
+
+    <!-- Statistik Pemain -->
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Saldo Hadiah</div>
+        <div class="stat-value" id="saldoDisplay">Rp0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Sisa Spin</div>
+        <div class="stat-value" id="spinLeftDisplay">10</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Total Putaran</div>
+        <div class="stat-value" id="totalSpinDisplay">0x</div>
+      </div>
+    </div>
+
+    <!-- Roda Undian -->
+    <div class="wheel-card">
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+        <canvas id="wheelCanvas" width="320" height="320"></canvas>
+        <div class="center-hub">SPIN</div>
+      </div>
+      <button id="spinBtn" class="btn-primary" onclick="spinWheel()">
+        PUTAR RODA SEKARANG
+      </button>
+      <p id="spinHint" style="font-size:12px; color:var(--text-muted); margin-top:10px; text-align:center;">
+        Menangkan hadiah tunai langsung masuk ke saldo permainan!
+      </p>
+    </div>
+
+    <!-- Misi Bagikan untuk Tambah Spin -->
+    <div class="card">
+      <div class="card-title">
+        <span>🎁 Tambah Putaran Gratis</span>
+        <span style="font-size:12px; color:var(--green);" id="shareCounterText">0 / 10 Bagikan</span>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-muted); line-height:1.5;">
+        Bagikan permainan ini ke minimal <strong>10 orang / grup / postingan</strong> di WhatsApp, Instagram, Facebook, atau platform lain untuk mendapatkan <strong>+5 kali putaran gratis</strong>.
+      </p>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="shareProgressFill"></div>
+      </div>
+
+      <div class="form-group">
+        <label>1. Pilih Platform Tujuan</label>
+        <div class="platform-grid">
+          <button type="button" class="plat-btn active" data-plat="WhatsApp" onclick="selectPlatform(this)">WhatsApp</button>
+          <button type="button" class="plat-btn" data-plat="Instagram" onclick="selectPlatform(this)">Instagram</button>
+          <button type="button" class="plat-btn" data-plat="Facebook" onclick="selectPlatform(this)">Facebook</button>
+          <button type="button" class="plat-btn" data-plat="Lainnya" onclick="selectPlatform(this)">Lainnya</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>2. Nama Kontak / Grup / Akun Tujuan Bagikan (Wajib Diisi)</label>
+        <input type="text" id="shareTargetInput" placeholder="Contoh: Grup Keluarga / Budi / Story IG" />
+      </div>
+
+      <button type="button" class="btn-secondary btn-green" id="startShareBtn" onclick="startShareAction()">
+        📤 Bagikan ke WhatsApp Sekarang
+      </button>
+
+      <div id="confirmShareBox" class="warn-box hidden">
+        <div id="confirmShareMsg" style="margin-bottom:8px;">
+          Pastikan pesan sudah benar-benar terkirim ke tujuan yang Anda pilih.
+        </div>
+        <button type="button" class="btn-primary" style="padding:10px; font-size:13px;" onclick="confirmShareSent()">
+          ✅ Saya Sudah Benar-Benar Mengirim ke Tujuan
+        </button>
+      </div>
+    </div>
+
+    <!-- Penarikan Saldo & Biaya Admin QRIS -->
+    <div class="card">
+      <div class="card-title">
+        <span>💸 Penarikan Saldo Hadiah</span>
+        <span style="font-size:12px; color:var(--gold-light);">Min. Rp100.000</span>
+      </div>
+
+      <div class="info-box">
+        <strong>Panduan Penarikan Saldo:</strong>
+        <ol class="guide-list" style="margin-top:4px; color:#d1fae5;">
+          <li>Pastikan saldo mencukupi minimal <strong>Rp100.000</strong>.</li>
+          <li>Masukkan nominal penarikan (bebas, minimal Rp100.000).</li>
+          <li>Sistem otomatis menghitung <strong>biaya administrasi 10%</strong>.</li>
+          <li>Scan & bayar biaya admin melalui <strong>QRIS Bandar</strong> di bawah ini terlebih dahulu.</li>
+          <li>Isi data rekening/e-wallet tujuan dan kirim konfirmasi pembayaran agar penarikan diproses berhasil.</li>
+        </ol>
+      </div>
+
+      <div class="form-group">
+        <label>Nominal Penarikan (Minimal Rp100.000)</label>
+        <input type="number" id="withdrawAmount" min="100000" step="1000" placeholder="Masukkan nominal, misal: 100000" oninput="updateAdminFeePreview()" />
+      </div>
+
+      <div class="warn-box" id="feePreviewBox">
+        Nominal Tarik: <strong>Rp0</strong><br />
+        Biaya Administrasi (10%): <strong>Rp0</strong><br />
+        <span style="font-size:11.5px;">*Wajib melunasi biaya administrasi via QRIS sebelum pencairan diproses.</span>
+      </div>
+
+      <div class="qris-box">
+        <div style="font-weight:800; font-size:14px;">QRIS PEMBAYARAN BIAYA ADMIN</div>
+        <img id="playerQrisImg" src="" alt="QRIS Bandar" class="hidden" />
+        <div id="noQrisNotice" style="font-size:12px; color:#b91c1c; font-weight:600;">
+          QRIS belum dipasang oleh Bandar. Silakan hubungi Bandar atau pasang lewat menu Bandar.
+        </div>
+        <div style="font-size:12px; color:#374151;">
+          Transfer biaya admin sesuai nominal di atas: <strong id="qrisNominalTag">Rp0</strong>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Bank / E-Wallet Tujuan Pencairan</label>
+        <select id="bankName">
+          <option value="DANA">DANA</option>
+          <option value="OVO">OVO</option>
+          <option value="GoPay">GoPay</option>
+          <option value="ShopeePay">ShopeePay</option>
+          <option value="BRI">Bank BRI</option>
+          <option value="BCA">Bank BCA</option>
+          <option value="BNI">Bank BNI</option>
+          <option value="Mandiri">Bank Mandiri</option>
+          <option value="BSI">Bank BSI</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Nomor Rekening / Nomor E-Wallet</label>
+        <input type="text" id="accountNumber" placeholder="Contoh: 081234567890" />
+      </div>
+
+      <div class="form-group">
+        <label>Nama Pemilik Rekening</label>
+        <input type="text" id="accountHolder" placeholder="Nama lengkap sesuai rekening" />
+      </div>
+
+      <div class="form-group">
+        <label>Catatan / ID Referensi Bukti Transfer QRIS</label>
+        <input type="text" id="paymentRef" placeholder="Contoh: Sudah transfer QRIS Rp10.000 jam 11:20" />
+      </div>
+
+      <button type="button" class="btn-primary" onclick="submitWithdrawal()">
+        Ajukan Penarikan & Konfirmasi Bayar Admin
+      </button>
+
+      <div id="withdrawHistoryContainer" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Hasil Spin -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card" style="text-align:center;">
+      <div style="font-size:38px;" id="resultEmoji">🎉</div>
+      <h2 style="color:var(--gold); font-size:20px;" id="resultTitle">Selamat!</h2>
+      <p style="font-size:14px; color:var(--text-main);" id="resultText"></p>
+      <button class="btn-primary" onclick="closeResultModal()">Lanjutkan</button>
+    </div>
+  </div>
+
+  <!-- Modal Khusus Pemilik / Bandar -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal-card">
+      <div class="card-title">
+        <span>🔐 Panel Khusus Bandar</span>
+        <button onclick="closeOwnerModal()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+      </div>
+
+      <div id="ownerLockSection">
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:8px;">
+          Masukkan PIN Bandar untuk memasang QRIS, mengubah PIN, atau memverifikasi penarikan pemain.
+        </p>
+        <div class="form-group">
+          <label>PIN Bandar (Default awal: 202699)</label>
+          <input type="password" id="ownerPinInput" placeholder="Masukkan PIN Bandar" />
+        </div>
+        <button class="btn-primary" style="margin-top:10px;" onclick="unlockOwnerPanel()">Buka Panel Bandar</button>
+      </div>
+
+      <div id="ownerControlSection" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div class="form-group">
+          <label>Upload Gambar QRIS Anda (JPG/PNG)</label>
+          <input type="file" id="qrisFileInput" accept="image/*" onchange="handleQrisUpload(event)" />
+        </div>
+
+        <div class="form-group">
+          <label>Atau Tempel Link URL Gambar QRIS</label>
+          <input type="text" id="qrisUrlInput" placeholder="https://..." />
+          <button type="button" class="btn-secondary" style="margin-top:6px;" onclick="saveQrisUrl()">Simpan Link QRIS</button>
+        </div>
+
+        <div class="form-group">
+          <label>Ubah PIN Bandar Baru</label>
+          <input type="password" id="newPinInput" placeholder="Minimal 4 angka/huruf" />
+          <button type="button" class="btn-secondary" style="margin-top:6px;" onclick="changeOwnerPin()">Simpan PIN Baru</button>
+        </div>
+
+        <div>
+          <div style="font-size:13px; font-weight:700; color:var(--gold); margin-bottom:6px;">
+            Daftar Pengajuan Penarikan Pemain
+          </div>
+          <div id="ownerWithdrawList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. KONFIGURASI 20 KOLOM HADIAH (SUSUNAN ACAK)
+    // =========================================================
+    const RAW_PRIZES = [
+      { label: "ZONK", value: 0 },
+      { label: "1rb", value: 1000 },
+      { label: "1rb", value: 1000 },
+      { label: "3rb", value: 3000 },
+      { label: "3rb", value: 3000 },
+      { label: "5rb", value: 5000 },
+      { label: "10rb", value: 10000 },
+      { label: "15rb", value: 15000 },
+      { label: "20rb", value: 20000 },
+      { label: "25rb", value: 25000 },
+      { label: "50rb", value: 50000 },
+      { label: "70rb", value: 70000 },
+      { label: "100rb", value: 100000 },
+      { label: "150rb", value: 150000 },
+      { label: "200rb", value: 200000 },
+      { label: "250rb", value: 250000 },
+      { label: "300rb", value: 300000 },
+      { label: "500rb", value: 500000 },
+      { label: "750rb", value: 750000 },
+      { label: "1 JUTA", value: 1000000 }
+    ];
+
+    const SEGMENT_COLORS = [
+      "#1e293b", "#e63946", "#2a9d8f", "#d97706", "#3b82f6",
+      "#9333ea", "#059669", "#dc2626", "#ca8a04", "#0284c7",
+      "#7c3aed", "#16a34a", "#e11d48", "#b45309", "#2563eb",
+      "#6d28d9", "#0d9488", "#be123c", "#a16207", "#f59e0b"
+    ];
+
+    const STORAGE_KEY = "roda_tahun_baru_state_v1";
+    const OWNER_KEY = "roda_tahun_baru_owner_v1";
+
+    // Acak urutan 20 kolom secara konsisten per sesi penyimpanan
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function computeChecksum(s) {
+      const raw = `${s.balance}|${s.spinsLeft}|${s.totalSpins}|${s.shareCount}|TB2026_SALT`;
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+        hash |= 0;
+      }
+      return String(hash);
+    }
+
+    function loadOwnerConfig() {
+      const saved = localStorage.getItem(OWNER_KEY);
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch (e) {}
+      }
+      return {
+        pin: "202699",
+        qrisImage: ""
+      };
+    }
+
+    function saveOwnerConfig(cfg) {
+      localStorage.setItem(OWNER_KEY, JSON.stringify(cfg));
+    }
+
+    function loadGameState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.sig === computeChecksum(parsed)) {
+            return parsed;
+          }
+        } catch (e) {}
+      }
+      const initial = {
+        balance: 0,
+        spinsLeft: 10,
+        totalSpins: 0,
+        shareCount: 0,
+        sharedTargets: [],
+        withdrawals: [],
+        wheelItems: shuffleArray(RAW_PRIZES)
+      };
+      initial.sig = computeChecksum(initial);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initial));
+      return initial;
+    }
+
+    function saveGameState() {
+      state.sig = computeChecksum(state);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let ownerConfig = loadOwnerConfig();
+    let state = loadGameState();
+    let currentRotation = 0;
+    let isSpinning = false;
+    let selectedPlatform = "WhatsApp";
+    let pendingShareSession = null;
+
+    function formatRupiah(num) {
+      return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    // =========================================================
+    // 2. MENGGAMBAR RODA 20 KOLOM
+    // =========================================================
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const center = size / 2;
+      const radius = center - 4;
+      const items = state.wheelItems;
+      const arc = (2 * Math.PI) / items.length;
+
+      ctx.clearRect(0, 0, size, size);
+
+      items.forEach((item, i) => {
+        const startAngle = i * arc - Math.PI / 2;
+        const endAngle = startAngle + arc;
+
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = item.value === 1000000 ? "#f59e0b" : SEGMENT_COLORS[i % SEGMENT_COLORS.length];
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#0b0f1d";
+        ctx.stroke();
+
+        // Teks kolom
+        ctx.save();
+        ctx.translate(center, center);
+        ctx.rotate(startAngle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = item.value === 1000000 ? "#111827" : "#ffffff";
+        ctx.font = item.value >= 500000 ? "bold 12px sans-serif" : "bold 11px sans-serif";
+        ctx.fillText(item.label, radius - 14, 4);
+        ctx.restore();
+      });
+    }
+
+    // =========================================================
+    // 3. LOGIKA PUTARAN RODA (1 JUTA HANYA SETELAH > 15 SPIN)
+    // =========================================================
+    function pickWeightedPrizeIndex() {
+      const nextSpinNumber = state.totalSpins + 1;
+      const items = state.wheelItems;
+
+      // Daftar bobot peluang agar realistis & 1 Juta terkunci sampai > 15 spin
+      const weights = items.map((item) => {
+        if (item.value === 1000000) {
+          return nextSpinNumber > 15 ? 3 : 0; // Terkunci sebelum > 15 kali spin
+        }
+        if (item.value === 0) return 22;
+        if (item.value <= 5000) return 20;
+        if (item.value <= 25000) return 14;
+        if (item.value <= 100000) return 7;
+        if (item.value <= 300000) return 3;
+        return 1.5;
+      });
+
+      const totalWeight = weights.reduce((a, b) => a + b, 0);
+      let r = Math.random() * totalWeight;
+      for (let i = 0; i < weights.length; i++) {
+        if (r < weights[i]) return i;
+        r -= weights[i];
+      }
+      return 0;
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      if (state.spinsLeft <= 0) {
+        alert("Sisa spin Anda habis! Bagikan permainan ke 10 orang/grup untuk mendapat +5 spin gratis.");
+        return;
+      }
+
+      isSpinning = true;
+      document.getElementById("spinBtn").disabled = true;
+
+      const chosenIndex = pickWeightedPrizeIndex();
+      const chosenPrize = state.wheelItems[chosenIndex];
+      const sliceDeg = 360 / state.wheelItems.length;
+
+      // Sudut tengah potongan ke-chosenIndex agar berhenti tepat di jarum atas (0 deg)
+      const targetCenterDeg = chosenIndex * sliceDeg + sliceDeg / 2;
+      const desiredMod = (360 - targetCenterDeg) % 360;
+      const currentMod = ((currentRotation % 360) + 360) % 360;
+      let delta = desiredMod - currentMod;
+      if (delta < 0) delta += 360;
+
+      const extraSpins = 6 * 360;
+      currentRotation += extraSpins + delta;
+
+      const canvas = document.getElementById("wheelCanvas");
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        state.spinsLeft -= 1;
+        state.totalSpins += 1;
+        state.balance += chosenPrize.value;
+        saveGameState();
+        updateUI();
+
+        isSpinning = false;
+        document.getElementById("spinBtn").disabled = state.spinsLeft <= 0;
+
+        if (chosenPrize.value === 0) {
+          showResultModal("😅", "Yah, Zonk!", "Belum beruntung di putaran ini. Coba putar lagi!");
+        } else {
+          showResultModal(
+            "🎉",
+            "Selamat Anda Menang!",
+            `Anda mendapatkan hadiah sebesar ${formatRupiah(chosenPrize.value)}! Saldo otomatis ditambahkan.`
+          );
+        }
+      }, 4600);
+    }
+
+    // =========================================================
+    // 4. VALIDASI BAGIKAN KE WA / IG / FB / LAINNYA
+    // =========================================================
+    function selectPlatform(btn) {
+      document.querySelectorAll(".plat-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPlatform = btn.dataset.plat;
+      document.getElementById("startShareBtn").textContent = `📤 Bagikan ke ${selectedPlatform} Sekarang`;
+    }
+
+    function startShareAction() {
+      const target = document.getElementById("shareTargetInput").value.trim();
+      if (target.length < 3) {
+        alert("Isi dulu nama kontak, grup, atau akun tujuan bagikan (minimal 3 huruf).");
+        return;
+      }
+
+      const normalizedKey = `${selectedPlatform.toLowerCase()}:${target.toLowerCase()}`;
+      if (state.sharedTargets.includes(normalizedKey)) {
+        alert("Tujuan tersebut sudah pernah Anda gunakan. Silakan bagikan ke kontak/grup/akun berbeda!");
+        return;
+      }
+
+      const shareUrl = window.location.href;
+      const shareText = `🎆 Ikutan Roda Undian Jelang Tahun Baru! Gratis 10x putaran pertama, hadiah sampai Rp1.000.000! Mainkan di sini: ${shareUrl}`;
+
+      pendingShareSession = {
+        platform: selectedPlatform,
+        target,
+        normalizedKey,
+        startedAt: Date.now()
+      };
+
+      document.getElementById("confirmShareBox").classList.remove("hidden");
+      document.getElementById("confirmShareMsg").innerHTML =
+        `Sedang membagikan ke <strong>${selectedPlatform} (${target})</strong>. Kirim pesannya terlebih dahulu, lalu tekan tombol konfirmasi di bawah.`;
+
+      if (selectedPlatform === "WhatsApp") {
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, "_blank");
+      } else if (selectedPlatform === "Facebook") {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, "_blank");
+      } else if (navigator.share) {
+        navigator.share({
+          title: "Roda Undian Jelang Tahun Baru",
+          text: shareText,
+          url: shareUrl
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(shareText);
+        alert("Teks undangan telah disalin! Silakan tempel dan kirimkan ke " + selectedPlatform + ".");
+      }
+    }
+
+    function confirmShareSent() {
+      if (!pendingShareSession) return;
+
+      const elapsedSeconds = (Date.now() - pendingShareSession.startedAt) / 1000;
+      if (elapsedSeconds < 5) {
+        alert(`Tunggu minimal ${Math.ceil(5 - elapsedSeconds)} detik setelah mengirim ke ${pendingShareSession.platform} sebelum konfirmasi.`);
+        return;
+      }
+
+      state.sharedTargets.push(pendingShareSession.normalizedKey);
+      state.shareCount += 1;
+
+      let bonusGiven = false;
+      if (state.shareCount % 10 === 0) {
+        state.spinsLeft += 5;
+        bonusGiven = true;
+      }
+
+      saveGameState();
+      updateUI();
+
+      pendingShareSession = null;
+      document.getElementById("shareTargetInput").value = "";
+      document.getElementById("confirmShareBox").classList.add("hidden");
+
+      if (bonusGiven) {
+        showResultModal(
+          "🎁",
+          "Bonus +5 Putaran Gratis!",
+          "Terima kasih telah membagikan ke 10 tujuan! Anda mendapatkan +5 kali putaran gratis."
+        );
+      } else {
+        const sisa = 10 - (state.shareCount % 10);
+        alert(`Berhasil tercatat (${state.shareCount % 10}/10)! Bagikan ${sisa} kali lagi untuk klaim +5 spin gratis.`);
+      }
+    }
+
+    // =========================================================
+    // 5. PENARIKAN BEBAS (MIN 100RB) & ADMIN 10% VIA QRIS
+    // =========================================================
+    function updateAdminFeePreview() {
+      const amount = Number(document.getElementById("withdrawAmount").value || 0);
+      const adminFee = amount >= 100000 ? Math.round(amount * 0.1) : 0;
+
+      document.getElementById("feePreviewBox").innerHTML = `
+        Nominal Tarik: <strong>${formatRupiah(amount)}</strong><br />
+        Biaya Administrasi (10%): <strong>${formatRupiah(adminFee)}</strong><br />
+        <span style="font-size:11.5px;">*Wajib melunasi biaya administrasi via QRIS sebelum pencairan diproses.</span>
+      `;
+      document.getElementById("qrisNominalTag").textContent = formatRupiah(adminFee);
+    }
+
+    function submitWithdrawal() {
+      const amount = Number(document.getElementById("withdrawAmount").value || 0);
+      const bank = document.getElementById("bankName").value;
+      const accNum = document.getElementById("accountNumber").value.trim();
+      const accHolder = document.getElementById("accountHolder").value.trim();
+      const payRef = document.getElementById("paymentRef").value.trim();
+
+      if (amount < 100000) {
+        alert("Minimal penarikan adalah Rp100.000.");
+        return;
+      }
+      if (amount > state.balance) {
+        alert("Saldo Anda tidak mencukupi untuk nominal penarikan tersebut.");
+        return;
+      }
+      if (!accNum || !accHolder) {
+        alert("Lengkapi nomor rekening/e-wallet dan nama pemilik rekening.");
+        return;
+      }
+      if (!payRef) {
+        alert("Isi catatan/bukti referensi pembayaran biaya admin QRIS terlebih dahulu.");
+        return;
+      }
+
+      const adminFee = Math.round(amount * 0.1);
+      const trx = {
+        id: "WD-" + Date.now().toString().slice(-6),
+        amount,
+        adminFee,
+        bank,
+        accNum,
+        accHolder,
+        payRef,
+        status: "Menunggu Verifikasi Admin QRIS",
+        createdAt: new Date().toLocaleString("id-ID")
+      };
+
+      state.balance -= amount;
+      state.withdrawals.unshift(trx);
+      saveGameState();
+      updateUI();
+
+      document.getElementById("withdrawAmount").value = "";
+      document.getElementById("paymentRef").value = "";
+      updateAdminFeePreview();
+
+      showResultModal(
+        "✅",
+        "Pengajuan Penarikan Terkirim",
+        `Penarikan ${formatRupiah(amount)} (Admin QRIS ${formatRupiah(adminFee)}) telah dicatat dan sedang diproses ke ${bank} - ${accNum}.`
+      );
+    }
+
+    // =========================================================
+    // 6. PANEL BANDAR (PASANG QRIS & VERIFIKASI PENARIKAN)
+    // =========================================================
+    function openOwnerModal() {
+      document.getElementById("ownerModal").classList.add("open");
+      document.getElementById("ownerLockSection").classList.remove("hidden");
+      document.getElementById("ownerControlSection").classList.add("hidden");
+      document.getElementById("ownerPinInput").value = "";
+    }
+
+    function closeOwnerModal() {
+      document.getElementById("ownerModal").classList.remove("open");
+    }
+
+    function unlockOwnerPanel() {
+      const inputPin = document.getElementById("ownerPinInput").value.trim();
+      if (inputPin !== ownerConfig.pin) {
+        alert("PIN Bandar salah!");
+        return;
+      }
+      document.getElementById("ownerLockSection").classList.add("hidden");
+      document.getElementById("ownerControlSection").classList.remove("hidden");
+      renderOwnerWithdrawals();
+    }
+
+    function handleQrisUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        ownerConfig.qrisImage = e.target.result;
+        saveOwnerConfig(ownerConfig);
+        updateUI();
+        alert("Gambar QRIS berhasil dipasang!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveQrisUrl() {
+      const url = document.getElementById("qrisUrlInput").value.trim();
+      if (!url) {
+        alert("Masukkan URL gambar QRIS.");
+        return;
+      }
+      ownerConfig.qrisImage = url;
+      saveOwnerConfig(ownerConfig);
+      updateUI();
+      alert("Link QRIS berhasil disimpan!");
+    }
+
+    function changeOwnerPin() {
+      const newPin = document.getElementById("newPinInput").value.trim();
+      if (newPin.length < 4) {
+        alert("PIN baru minimal 4 karakter.");
+        return;
+      }
+      ownerConfig.pin = newPin;
+      saveOwnerConfig(ownerConfig);
+      document.getElementById("newPinInput").value = "";
+      alert("PIN Bandar berhasil diperbarui!");
+    }
+
+    function approveWithdrawal(id) {
+      const item = state.withdrawals.find((w) => w.id === id);
+      if (!item) return;
+      item.status = "Berhasil Dicairkan";
+      saveGameState();
+      updateUI();
+      renderOwnerWithdrawals();
+    }
+
+    function renderOwnerWithdrawals() {
+      const container = document.getElementById("ownerWithdrawList");
+      if (!state.withdrawals.length) {
+        container.innerHTML = `<div style="font-size:12px;color:var(--text-muted);">Belum ada pengajuan penarikan.</div>`;
+        return;
+      }
+      container.innerHTML = state.withdrawals.map((w) => `
+        <div class="history-item">
+          <div style="display:flex;justify-content:space-between;">
+            <strong>${w.id} • ${formatRupiah(w.amount)}</strong>
+            <span class="status-pill ${w.status === 'Berhasil Dicairkan' ? 'status-success' : 'status-pending'}">${w.status}</span>
+          </div>
+          <div>Admin QRIS: <strong>${formatRupiah(w.adminFee)}</strong> • Bukti: ${w.payRef}</div>
+          <div>Tujuan: ${w.bank} - ${w.accNum} (${w.accHolder})</div>
+          ${w.status !== "Berhasil Dicairkan" ? `<button class="btn-secondary btn-green" style="padding:6px 10px;font-size:12px;margin-top:4px;" onclick="approveWithdrawal('${w.id}')">Konfirmasi Berhasil</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    // =========================================================
+    // 7. UPDATE TAMPILAN UI
+    // =========================================================
+    function showResultModal(emoji, title, text) {
+      document.getElementById("resultEmoji").textContent = emoji;
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultText").textContent = text;
+      document.getElementById("resultModal").classList.add("open");
+    }
+
+    function closeResultModal() {
+      document.getElementById("resultModal").classList.remove("open");
+    }
+
+    function updateUI() {
+      document.getElementById("saldoDisplay").textContent = formatRupiah(state.balance);
+      document.getElementById("spinLeftDisplay").textContent = state.spinsLeft;
+      document.getElementById("totalSpinDisplay").textContent = state.totalSpins + "x";
+      document.getElementById("spinBtn").disabled = state.spinsLeft <= 0 || isSpinning;
+
+      const modShare = state.shareCount % 10;
+      document.getElementById("shareCounterText").textContent = `${modShare} / 10 Bagikan (Total: ${state.shareCount}x)`;
+      document.getElementById("shareProgressFill").style.width = `${(modShare / 10) * 100}%`;
+
+      // Tampilkan QRIS Bandar jika sudah dipasang
+      const qrisImg = document.getElementById("playerQrisImg");
+      const noQris = document.getElementById("noQrisNotice");
+      if (ownerConfig.qrisImage) {
+        qrisImg.src = ownerConfig.qrisImage;
+        qrisImg.classList.remove("hidden");
+        noQris.classList.add("hidden");
+      } else {
+        qrisImg.classList.add("hidden");
+        noQris.classList.remove("hidden");
+      }
+
+      // Riwayat penarikan pemain
+      const hist = document.getElementById("withdrawHistoryContainer");
+      if (state.withdrawals.length > 0) {
+        hist.innerHTML = `<div style="font-size:13px;font-weight:700;color:var(--gold);margin-top:4px;">Riwayat Penarikan Anda</div>` +
+          state.withdrawals.map((w) => `
+            <div class="history-item">
+              <div style="display:flex;justify-content:space-between;">
+                <strong>${formatRupiah(w.amount)}</strong>
+                <span class="status-pill ${w.status === 'Berhasil Dicairkan' ? 'status-success' : 'status-pending'}">${w.status}</span>
+              </div>
+              <div style="color:var(--text-muted);">Admin 10%: ${formatRupiah(w.adminFee)} • ${w.bank} (${w.accNum})</div>
+            </div>
+          `).join("");
+      } else {
+        hist.innerHTML = "";
+      }
+    }
+
+    // Inisialisasi awal
+    drawWheel();
+    updateUI();
+  </script>
+</body>
+</html>
