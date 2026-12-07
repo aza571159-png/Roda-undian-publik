@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roda Undian Jelang Tahun Baru</title>
+  <style>
+    :root {
+      --bg-dark: #090d1a;
+      --bg-card: #12182b;
+      --bg-card-2: #19223b;
+      --gold: #facc15;
+      --gold-dark: #ca8a04;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b2548 0%, var(--bg-dark) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .top-bar-audio {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .audio-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.14), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 310px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 6px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 28px solid var(--gold);
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+      z-index: 10;
+    }
+
+    canvas#wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px #1e293b, 0 0 0 10px rgba(250, 204, 21, 0.5), 0 14px 28px rgba(0, 0, 0, 0.55);
+      transition: transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1);
+    }
+
+    .center-cap {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fde047, #ca8a04);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-spin {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #090d1a;
+      font-size: 15px;
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-share {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+    }
+
+    .btn-withdraw {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #ffffff;
+      margin-top: 10px;
+    }
+
+    .result-box {
+      margin-top: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.45;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .muted-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .platform-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .platform-btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .platform-btn.active {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+    }
+
+    .share-status-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .share-counter {
+      font-weight: 800;
+      color: #86efac;
+      margin-bottom: 4px;
+    }
+
+    .pending-banner {
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fef08a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .steps-list {
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .steps-list li {
+      margin-bottom: 4px;
+    }
+
+    .admin-rule-box {
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #fde68a;
+    }
+
+    .fee-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table.fee-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    table.fee-table th,
+    table.fee-table td {
+      padding: 8px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.fee-table th {
+      background: var(--bg-card-2);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    table.fee-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: #0b1020;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+    }
+
+    .fee-summary {
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .qris-box {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .qris-box img {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .qris-caption {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .checkbox-row input {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .history-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 18px;
+      padding: 20px 18px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .modal-message {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar-audio">
+      <button type="button" class="audio-toggle" id="audioToggleBtn" onclick="toggleAudio()">🔊 Suara: Aktif</button>
+    </div>
+
+    <div class="hero">
+      <div class="badge">SPESIAL EDISI TAHUN BARU</div>
+      <h1>Roda Undian Jelang Tahun Baru</h1>
+      <p>20 kolom hadiah hingga Rp1.000.000 • 10 putaran gratis awal untuk setiap pemain</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Saldo Hadiah</div>
+        <div class="stat-value" id="balanceDisplay">Rp0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sisa Spin</div>
+        <div class="stat-value" id="spinsDisplay">10</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Putaran</div>
+        <div class="stat-value" id="totalSpinsDisplay">0x</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+        <canvas id="wheelCanvas" width="420" height="420"></canvas>
+        <div class="center-cap">SPIN</div>
+      </div>
+
+      <button type="button" class="btn btn-spin" id="spinBtn" onclick="startSpin()">
+        PUTAR RODA SEKARANG
+      </button>
+
+      <div class="result-box" id="spinResultBox">
+        Tekan tombol putar untuk memulai permainan Anda!
+      </div>
+    </div>
+
+    <div class="card" id="shareSection">
+      <div class="section-title">
+        <span>Bagikan Tautan Game</span>
+        <span id="shareBadge" style="font-size: 12px; color: #86efac;">0x Dibagikan</span>
+      </div>
+
+      <p class="muted-note">
+        Pilih platform tujuan, tekan tombol bagikan, lalu kirim tautan <strong>https://roda-undian-publik.vercel.app</strong> di aplikasi yang terbuka. Putaran gratis akan masuk otomatis saat Anda kembali ke permainan.
+      </p>
+
+      <div id="pendingShareBanner" class="pending-banner" style="display: none;"></div>
+
+      <div class="platform-group">
+        <button type="button" class="platform-btn active" data-platform="WhatsApp" onclick="selectPlatform('WhatsApp', this)">WhatsApp</button>
+        <button type="button" class="platform-btn" data-platform="Instagram" onclick="selectPlatform('Instagram', this)">Instagram</button>
+        <button type="button" class="platform-btn" data-platform="Facebook" onclick="selectPlatform('Facebook', this)">Facebook</button>
+      </div>
+
+      <div class="share-status-box">
+        <div class="share-counter" id="shareCounterText">Total bagikan yang sudah diperoleh: 0 kali</div>
+        <div id="shareGuidanceText">masih kurang 10 bagikan lagi untuk 10 kali bagikan — bagikan lagi sampai 10 agar kamu dapat 5 putaran gratis</div>
+      </div>
+
+      <button type="button" class="btn btn-share" id="shareActionBtn" onclick="triggerShare()">
+        Bagikan ke WhatsApp Sekarang
+      </button>
+    </div>
+
+    <div class="card" id="withdrawSection">
+      <div class="section-title">
+        <span>Penarikan Saldo</span>
+        <span style="font-size: 12px; color: #38bdf8;">Min. Rp100.000 • Admin 10% / 10rb per 100rb</span>
+      </div>
+
+      <div class="admin-rule-box">
+        <strong>Wajib Bayar Administrasi Dulu:</strong> Biaya administrasi adalah <strong>10% atau 10rb setiap 100rb</strong>. Pemain harus membayar jumlah administrasi ke QRIS terlebih dahulu sebelum dapat mengajukan penarikan saldo.
+      </div>
+
+      <ol class="steps-list">
+        <li>Masukkan nominal penarikan minimal <strong>Rp100.000</strong> sesuai saldo Anda.</li>
+        <li>Perhatikan biaya administrasi <strong>10% atau 10rb per 100rb</strong> dan <strong>jumlah pembayaran admin</strong> yang wajib dibayarkan lebih dulu.</li>
+        <li><strong>Bayar jumlah administrasi terlebih dahulu</strong> dengan memindai, menangkap layar, atau mengunduh gambar QRIS <strong>Ade az, Konter</strong> di bawah ini.</li>
+        <li>Isi tujuan pencairan, nomor referensi atau bukti pembayaran admin, lalu centang konfirmasi bahwa administrasi sudah dibayar.</li>
+        <li>Tekan <strong>Ajukan Penarikan Saldo</strong> untuk mencatat pengajuan Anda.</li>
+      </ol>
+
+      <div class="fee-table-wrap">
+        <table class="fee-table">
+          <thead>
+            <tr>
+              <th>Tarik</th>
+              <th>Admin 10% / 10rb per 100rb</th>
+              <th>Jumlah Bayar Admin</th>
+              <th>Diterima</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rp100.000</td>
+              <td>10% / 10rb</td>
+              <td><strong>Rp10.000</strong></td>
+              <td>Rp90.000</td>
+            </tr>
+            <tr>
+              <td>Rp150.000</td>
+              <td>10% / 15rb</td>
+              <td><strong>Rp15.000</strong></td>
+              <td>Rp135.000</td>
+            </tr>
+            <tr>
+              <td>Rp200.000</td>
+              <td>10% / 20rb</td>
+              <td><strong>Rp20.000</strong></td>
+              <td>Rp180.000</td>
+            </tr>
+            <tr>
+              <td>Rp250.000</td>
+              <td>10% / 25rb</td>
+              <td><strong>Rp25.000</strong></td>
+              <td>Rp225.000</td>
+            </tr>
+            <tr>
+              <td>Rp300.000</td>
+              <td>10% / 30rb</td>
+              <td><strong>Rp30.000</strong></td>
+              <td>Rp270.000</td>
+            </tr>
+            <tr>
+              <td>Rp500.000</td>
+              <td>10% / 50rb</td>
+              <td><strong>Rp50.000</strong></td>
+              <td>Rp450.000</td>
+            </tr>
+            <tr>
+              <td>Rp750.000</td>
+              <td>10% / 75rb</td>
+              <td><strong>Rp75.000</strong></td>
+              <td>Rp675.000</td>
+            </tr>
+            <tr>
+              <td>Rp1.000.000</td>
+              <td>10% / 100rb</td>
+              <td><strong>Rp100.000</strong></td>
+              <td>Rp900.000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="withdrawAmount">Nominal Penarikan Rp — Minimal Rp100.000</label>
+        <input type="number" id="withdrawAmount" class="form-input" min="100000" step="1000" placeholder="Contoh: 100000" oninput="updateWithdrawFee()" />
+      </div>
+
+      <div class="fee-summary" id="withdrawFeeBox">
+        Biaya Admin: <strong>10% / 0rb</strong> • Jumlah Pembayaran Admin: <strong>Rp0</strong> • Estimasi Diterima: <strong>Rp0</strong>
+      </div>
+
+      <div class="qris-box">
+        <img id="qrisImage" alt="QRIS Pembayaran Biaya Admin Ade az, Konter" src="qris.jpg" onerror="handleQrisError(this)" />
+        <div class="qris-caption" id="qrisCaption">Ade az, Konter • NMID: ID1026653184220</div>
+      </div>
+
+      <button type="button" class="btn btn-secondary" onclick="downloadQris()" style="margin-bottom: 10px;">
+        Unduh Gambar QRIS
+      </button>
+
+      <div class="form-group">
+        <label class="form-label" for="payoutDestination">Tujuan Pencairan E-Wallet atau Bank dan No. Akun</label>
+        <input type="text" id="payoutDestination" class="form-input" placeholder="Contoh: DANA 081234567890 a/n Budi" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="paymentRef">Nomor Referensi atau Bukti Pembayaran Admin</label>
+        <input type="text" id="paymentRef" class="form-input" placeholder="Masukkan referensi atau catatan pembayaran admin" />
+      </div>
+
+      <label class="checkbox-row" for="adminPaidCheck">
+        <input type="checkbox" id="adminPaidCheck" />
+        <span>Saya menyatakan sudah membayar biaya administrasi <strong>10% atau 10rb per 100rb</strong> ke QRIS Ade az, Konter terlebih dahulu sebelum mengajukan penarikan saldo.</span>
+      </label>
+
+      <button type="button" class="btn btn-withdraw" onclick="submitWithdraw()">
+        Ajukan Penarikan Saldo
+      </button>
+
+      <div class="result-box" id="withdrawStatusBox" style="margin-top: 10px;">
+        Bayar biaya administrasi 10% atau 10rb per 100rb ke QRIS terlebih dahulu sebelum menarik saldo.
+      </div>
+
+      <div class="history-list" id="withdrawHistory"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bonusModal">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">Bonus Putaran Gratis!</div>
+      <div class="modal-message" id="modalMessage"></div>
+      <button type="button" class="btn btn-spin" onclick="closeBonusModal()">Lanjut Bermain</button>
+    </div>
+  </div>
+
+  <script>
+    const GAME_URL = "https://roda-undian-publik.vercel.app";
+    const STORAGE_KEY = "roda_undian_tahun_baru_state_v5";
+    const SHARE_LOCK_KEY = "roda_undian_share_lock_v5";
+
+    const PRIZES = [
+      { label: "Zonk", amount: 0, color: "#334155", textColor: "#f8fafc", weight: 28 },
+      { label: "Rp1.000", amount: 1000, color: "#1d4ed8", textColor: "#ffffff", weight: 20 },
+      { label: "Rp1.000", amount: 1000, color: "#1e40af", textColor: "#ffffff", weight: 20 },
+      { label: "Rp3.000", amount: 3000, color: "#0f766e", textColor: "#ffffff", weight: 15 },
+      { label: "Rp3.000", amount: 3000, color: "#115e59", textColor: "#ffffff", weight: 15 },
+      { label: "Rp5.000", amount: 5000, color: "#b45309", textColor: "#ffffff", weight: 10 },
+      { label: "Rp10.000", amount: 10000, color: "#6d28d9", textColor: "#ffffff", weight: 7 },
+      { label: "Rp15.000", amount: 15000, color: "#be123c", textColor: "#ffffff", weight: 5 },
+      { label: "Rp20.000", amount: 20000, color: "#0369a1", textColor: "#ffffff", weight: 4 },
+      { label: "Rp25.000", amount: 25000, color: "#15803d", textColor: "#ffffff", weight: 3 },
+      { label: "Rp50.000", amount: 50000, color: "#a16207", textColor: "#ffffff", weight: 2 },
+      { label: "Rp70.000", amount: 70000, color: "#4338ca", textColor: "#ffffff", weight: 1.5 },
+      { label: "Rp100.000", amount: 100000, color: "#047857", textColor: "#ffffff", weight: 1.2 },
+      { label: "Rp150.000", amount: 150000, color: "#9d174d", textColor: "#ffffff", weight: 0.9 },
+      { label: "Rp200.000", amount: 200000, color: "#0e7490", textColor: "#ffffff", weight: 0.7 },
+      { label: "Rp250.000", amount: 250000, color: "#4d7c0f", textColor: "#ffffff", weight: 0.5 },
+      { label: "Rp300.000", amount: 300000, color: "#7e22ce", textColor: "#ffffff", weight: 0.35 },
+      { label: "Rp500.000", amount: 500000, color: "#c2410c", textColor: "#ffffff", weight: 0.2 },
+      { label: "Rp750.000", amount: 750000, color: "#be185d", textColor: "#ffffff", weight: 0.12 },
+      { label: "Rp1.000.000", amount: 1000000, color: "#eab308", textColor: "#090d1a", weight: 0.25 }
+    ];
+
+    const defaultState = {
+      balance: 0,
+      spinsLeft: 10,
+      totalSpins: 0,
+      validShares: 0,
+      extraSpinClaimed: 0,
+      milestone10Claimed: false,
+      pendingShare: null,
+      withdrawals: [],
+      audioEnabled: true
+    };
+
+    let state = loadState();
+    let selectedPlatform = "WhatsApp";
+    let isSpinning = false;
+    let currentAngle = 0;
+    let audioCtx = null;
+    let isEvaluatingShare = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function formatRupiah(num) {
+      return "Rp" + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function formatRb(num) {
+      const rb = Math.round(Number(num || 0) / 1000);
+      return rb + "rb";
+    }
+
+    function ensureAudio() {
+      if (!state.audioEnabled) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTickSound() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(920, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.035);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    }
+
+    function playWinSound(bigWin = false) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const notes = bigWin ? [523.25, 659.25, 783.99, 1046.5] : [523.25, 659.25, 783.99];
+      notes.forEach((freq, idx) => {
+        const now = ctx.currentTime + idx * 0.09;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      });
+    }
+
+    function playBonusSound() {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const notes = [440, 554.37, 659.25, 880];
+      notes.forEach((freq, idx) => {
+        const now = ctx.currentTime + idx * 0.07;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      });
+    }
+
+    function toggleAudio() {
+      state.audioEnabled = !state.audioEnabled;
+      saveState();
+      renderAudioToggle();
+      if (state.audioEnabled) {
+        playTickSound();
+      }
+    }
+
+    function renderAudioToggle() {
+      const btn = document.getElementById("audioToggleBtn");
+      btn.textContent = state.audioEnabled ? "🔊 Suara: Aktif" : "🔇 Suara: Mati";
+    }
+
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const total = PRIZES.length;
+      const arc = (Math.PI * 2) / total;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 6;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < total; i++) {
+        const startAngle = i * arc;
+        const endAngle = startAngle + arc;
+        const prize = PRIZES[i];
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = prize.color;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + arc / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = prize.textColor;
+        ctx.font = "bold 11.5px system-ui, sans-serif";
+        ctx.fillText(prize.label, radius - 12, 4);
+        ctx.restore();
+      }
+    }
+
+    function pickWeightedPrizeIndex() {
+      const eligible = [];
+      for (let i = 0; i < PRIZES.length; i++) {
+        if (PRIZES[i].amount === 1000000 && state.totalSpins <= 15) {
+          continue;
+        }
+        if (state.totalSpins <= 10 && PRIZES[i].amount >= 200000) {
+          continue;
+        }
+        eligible.push({ index: i, weight: PRIZES[i].weight });
+      }
+
+      const totalWeight = eligible.reduce((sum, item) => sum + item.weight, 0);
+      let r = Math.random() * totalWeight;
+      for (const item of eligible) {
+        r -= item.weight;
+        if (r <= 0) return item.index;
+      }
+      return eligible[0].index;
+    }
+
+    function startSpin() {
+      if (isSpinning) return;
+      if (state.spinsLeft <= 0) {
+        document.getElementById("spinResultBox").textContent =
+          "Putaran habis! Bagikan tautan game sampai 10 kali untuk mendapatkan 5 putaran gratis.";
+        return;
+      }
+
+      isSpinning = true;
+      state.spinsLeft -= 1;
+      state.totalSpins += 1;
+      saveState();
+      renderStats();
+
+      document.getElementById("spinBtn").disabled = true;
+      document.getElementById("spinResultBox").textContent = "Roda sedang berputar...";
+
+      const chosenIndex = pickWeightedPrizeIndex();
+      const chosenPrize = PRIZES[chosenIndex];
+
+      const total = PRIZES.length;
+      const sliceDeg = 360 / total;
+      const sliceCenterDeg = chosenIndex * sliceDeg + sliceDeg / 2;
+      const targetMod = (270 - sliceCenterDeg + 360) % 360;
+      const currentMod = currentAngle % 360;
+      const deltaMod = (targetMod - currentMod + 360) % 360;
+      const extraSpins = 6 * 360;
+      const finalAngle = currentAngle + extraSpins + deltaMod;
+
+      const canvas = document.getElementById("wheelCanvas");
+      canvas.style.transition = "transform 4.2s cubic-bezier(0.14, 0.85, 0.22, 1)";
+      canvas.style.transform = `rotate(${finalAngle}deg)`;
+      currentAngle = finalAngle;
+
+      let ticks = 0;
+      const tickInterval = setInterval(() => {
+        playTickSound();
+        ticks++;
+        if (ticks >= 22) {
+          clearInterval(tickInterval);
+        }
+      }, 150);
+
+      setTimeout(() => {
+        clearInterval(tickInterval);
+        if (chosenPrize.amount > 0) {
+          state.balance += chosenPrize.amount;
+          playWinSound(chosenPrize.amount >= 300000);
+          document.getElementById("spinResultBox").innerHTML =
+            `Selamat! Anda mendapatkan <strong>${chosenPrize.label}</strong>!`;
+        } else {
+          playTickSound();
+          document.getElementById("spinResultBox").textContent =
+            "Belum beruntung (Zonk). Coba putar lagi atau bagikan tautan game untuk bonus putaran!";
+        }
+
+        saveState();
+        renderStats();
+        updateWithdrawFee();
+        isSpinning = false;
+        document.getElementById("spinBtn").disabled = state.spinsLeft <= 0;
+      }, 4250);
+    }
+
+    function selectPlatform(platform, btnEl) {
+      selectedPlatform = platform;
+      document.querySelectorAll(".platform-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("shareActionBtn").textContent = `Bagikan ke ${platform} Sekarang`;
+    }
+
+    function triggerShare() {
+      const shareText = `Mainkan Roda Undian Jelang Tahun Baru sekarang juga! Dapatkan 10 putaran gratis: ${GAME_URL}`;
+      const shareId = "share_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      state.pendingShare = {
+        id: shareId,
+        platform: selectedPlatform,
+        leftAt: Date.now()
+      };
+      saveState();
+      renderPendingShare();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).catch(() => {});
+      }
+
+      let targetUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+      if (selectedPlatform === "Facebook") {
+        targetUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(GAME_URL)}`;
+      } else if (selectedPlatform === "Instagram") {
+        targetUrl = "https://www.instagram.com/";
+      }
+
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function evaluateReturnFromShare() {
+      if (isEvaluatingShare) return;
+      if (!state.pendingShare || !state.pendingShare.id) return;
+
+      let processedId = "";
+      try {
+        processedId = sessionStorage.getItem(SHARE_LOCK_KEY) || "";
+      } catch (e) {}
+
+      if (processedId === state.pendingShare.id) {
+        state.pendingShare = null;
+        saveState();
+        renderPendingShare();
+        return;
+      }
+
+      const elapsedSec = (Date.now() - state.pendingShare.leftAt) / 1000;
+      const platform = state.pendingShare.platform;
+      const currentShareId = state.pendingShare.id;
+
+      if (elapsedSec < 1) {
+        return;
+      }
+
+      isEvaluatingShare = true;
+      try {
+        sessionStorage.setItem(SHARE_LOCK_KEY, currentShareId);
+      } catch (e) {}
+
+      state.pendingShare = null;
+      state.validShares += 1;
+
+      let earnedSpins = 0;
+      let showMilestone10Modal = false;
+
+      if (state.validShares >= 10 && !state.milestone10Claimed) {
+        state.milestone10Claimed = true;
+        earnedSpins += 5;
+        showMilestone10Modal = true;
+      }
+
+      if (state.validShares > 10) {
+        const sharesAfter10 = state.validShares - 10;
+        const totalEligibleExtraSpins = Math.floor(sharesAfter10 / 2);
+        const newExtraSpins = Math.max(0, totalEligibleExtraSpins - state.extraSpinClaimed);
+        if (newExtraSpins > 0) {
+          state.extraSpinClaimed += newExtraSpins;
+          earnedSpins += newExtraSpins;
+        }
+      }
+
+      if (earnedSpins > 0) {
+        state.spinsLeft += earnedSpins;
+      }
+
+      saveState();
+      renderStats();
+      renderShareUI();
+      renderPendingShare();
+      isEvaluatingShare = false;
+
+      if (showMilestone10Modal) {
+        playBonusSound();
+        openBonusModal(
+          "Bonus 5 Putaran Gratis!",
+          "selamat kamu dapat 5 putaran gratis karena sudah membagikan tautan game, bagikan sebanyak mungkin supaya dapat lebih banyak putaran gratis"
+        );
+      } else if (earnedSpins > 0) {
+        playBonusSound();
+        openBonusModal(
+          "Putaran Gratis Bertambah!",
+          `Total bagikan yang sudah diperoleh: ${state.validShares} kali. Kamu mendapatkan +${earnedSpins} putaran gratis!`
+        );
+      } else {
+        playTickSound();
+      }
+    }
+
+    function renderPendingShare() {
+      const banner = document.getElementById("pendingShareBanner");
+      if (state.pendingShare) {
+        banner.style.display = "block";
+        banner.textContent = `Menunggu pengiriman tautan di ${state.pendingShare.platform}. Kembali ke halaman ini setelah membagikan agar terhitung.`;
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    function renderShareUI() {
+      document.getElementById("shareBadge").textContent = `${state.validShares}x Dibagikan`;
+      document.getElementById("shareCounterText").textContent =
+        `Total bagikan yang sudah diperoleh: ${state.validShares} kali`;
+
+      const guidanceEl = document.getElementById("shareGuidanceText");
+      if (state.validShares < 10) {
+        const remaining = 10 - state.validShares;
+        guidanceEl.textContent =
+          `masih kurang ${remaining} bagikan lagi untuk 10 kali bagikan — bagikan lagi sampai 10 agar kamu dapat 5 putaran gratis`;
+      } else {
+        const after10 = state.validShares - 10;
+        const towardNext = after10 % 2 === 0 ? 2 : 1;
+        guidanceEl.textContent =
+          `Setiap 2 kali bagikan mendapatkan 1 putaran gratis. Kurang ${towardNext} bagikan lagi untuk putaran gratis berikutnya.`;
+      }
+    }
+
+    function openBonusModal(title, message) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("bonusModal").classList.add("show");
+    }
+
+    function closeBonusModal() {
+      document.getElementById("bonusModal").classList.remove("show");
+    }
+
+    function handleQrisError(imgEl) {
+      const fallbackCanvas = document.createElement("canvas");
+      fallbackCanvas.width = 280;
+      fallbackCanvas.height = 280;
+      const ctx = fallbackCanvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 280, 280);
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(10, 10, 260, 260);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 14px system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("QRIS: Ade az, Konter", 140, 102);
+      ctx.font = "12px system-ui, sans-serif";
+      ctx.fillText("NMID: ID1026653184220", 140, 128);
+      ctx.fillText("Bayar Admin 10% atau 10rb per 100rb", 140, 154);
+      ctx.fillText("Unggah file qris.jpg ke repositori", 140, 180);
+      ctx.fillText("untuk menampilkan gambar QRIS asli", 140, 198);
+
+      imgEl.onerror = null;
+      imgEl.src = fallbackCanvas.toDataURL("image/jpeg", 0.92);
+    }
+
+    function updateWithdrawFee() {
+      const amount = Number(document.getElementById("withdrawAmount").value || 0);
+      const fee = Math.round(amount * 0.1);
+      const net = Math.max(0, amount - fee);
+      const rbText = amount > 0 ? formatRb(fee) : "0rb";
+      document.getElementById("withdrawFeeBox").innerHTML =
+        `Biaya Admin: <strong>10% atau ${rbText}</strong> • Jumlah Pembayaran Admin: <strong>${formatRupiah(fee)}</strong> • Estimasi Diterima: <strong>${formatRupiah(net)}</strong>`;
+    }
+
+    function downloadQris() {
+      const img = document.getElementById("qrisImage");
+      const link = document.createElement("a");
+      link.href = img.src;
+      link.download = "qris-ade-az-konter.jpg";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function submitWithdraw() {
+      const amount = Number(document.getElementById("withdrawAmount").value || 0);
+      const destination = document.getElementById("payoutDestination").value.trim();
+      const ref = document.getElementById("paymentRef").value.trim();
+      const paidChecked = document.getElementById("adminPaidCheck").checked;
+      const statusBox = document.getElementById("withdrawStatusBox");
+
+      if (amount < 100000) {
+        statusBox.textContent = "Minimal penarikan adalah Rp100.000.";
+        return;
+      }
+      if (amount > state.balance) {
+        statusBox.textContent = "Saldo hadiah Anda tidak mencukupi untuk nominal penarikan tersebut.";
+        return;
+      }
+      if (!destination || !ref) {
+        statusBox.textContent = "Lengkapi tujuan pencairan dan nomor referensi atau bukti pembayaran administrasi terlebih dahulu.";
+        return;
+      }
+      if (!paidChecked) {
+        const feeNeeded = Math.round(amount * 0.1);
+        statusBox.innerHTML =
+          `Anda harus membayar biaya administrasi <strong>10% atau ${formatRb(feeNeeded)}</strong> sebesar <strong>${formatRupiah(feeNeeded)}</strong> ke QRIS terlebih dahulu dan mencentang konfirmasi pembayaran admin sebelum menarik saldo.`;
+        return;
+      }
+
+      const fee = Math.round(amount * 0.1);
+      const net = Math.max(0, amount - fee);
+      state.balance -= amount;
+      const entry = {
+        amount,
+        fee,
+        net,
+        destination,
+        ref,
+        time: new Date().toLocaleString("id-ID")
+      };
+      state.withdrawals.unshift(entry);
+      saveState();
+
+      document.getElementById("withdrawAmount").value = "";
+      document.getElementById("payoutDestination").value = "";
+      document.getElementById("paymentRef").value = "";
+      document.getElementById("adminPaidCheck").checked = false;
+      updateWithdrawFee();
+      renderStats();
+      renderWithdrawHistory();
+
+      statusBox.innerHTML =
+        `Pengajuan penarikan <strong>${formatRupiah(amount)}</strong> dengan admin <strong>10% atau ${formatRb(fee)}</strong> sebesar <strong>${formatRupiah(fee)}</strong>, diterima <strong>${formatRupiah(net)}</strong> tercatat dengan referensi <strong>${ref}</strong>.`;
+      playBonusSound();
+    }
+
+    function renderWithdrawHistory() {
+      const list = document.getElementById("withdrawHistory");
+      if (!state.withdrawals.length) {
+        list.innerHTML = "";
+        return;
+      }
+      list.innerHTML = state.withdrawals
+        .map(
+          (item) => `
+          <div class="history-item">
+            <div><strong>${formatRupiah(item.amount)}</strong> • Admin 10% atau ${formatRb(item.fee)}: ${formatRupiah(item.fee)} • Diterima: ${formatRupiah(item.net)} • Menunggu Verifikasi</div>
+            <div>Tujuan: ${item.destination} • Referensi: ${item.ref}</div>
+            <div style="color: var(--muted);">${item.time}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderStats() {
+      document.getElementById("balanceDisplay").textContent = formatRupiah(state.balance);
+      document.getElementById("spinsDisplay").textContent = `${state.spinsLeft}`;
+      document.getElementById("totalSpinsDisplay").textContent = `${state.totalSpins}x`;
+      document.getElementById("spinBtn").disabled = isSpinning || state.spinsLeft <= 0;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        evaluateReturnFromShare();
+      }
+    });
+
+    window.addEventListener("focus", () => {
+      evaluateReturnFromShare();
+    });
+
+    window.addEventListener("pageshow", () => {
+      evaluateReturnFromShare();
+    });
+
+    drawWheel();
+    renderAudioToggle();
+    renderStats();
+    renderShareUI();
+    renderPendingShare();
+    updateWithdrawFee();
+    renderWithdrawHistory();
+    evaluateReturnFromShare();
+  </script>
+</body>
+</html>
