@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>haidah akhir tahun 2026</title>
+  <style>
+    :root {
+      --bg-dark: #070918;
+      --card-bg: rgba(16, 22, 48, 0.88);
+      --border-glow: rgba(255, 215, 0, 0.35);
+      --gold: #ffd700;
+      --gold-deep: #ff9d00;
+      --cyan: #00f0ff;
+      --pink: #ff2e93;
+      --green: #00e676;
+      --text-main: #f5f7ff;
+      --text-muted: #9aa7d1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #151c47 0%, #070918 65%, #04050e 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated 2027 Background Canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-2027-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(5rem, 22vw, 13rem);
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: rgba(255, 215, 0, 0.045);
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+      animation: pulseWatermark 5s ease-in-out infinite;
+    }
+
+    @keyframes pulseWatermark {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+    }
+
+    .app-container {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 14px 40px;
+    }
+
+    /* Top Navigation Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
+      padding: 8px 10px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .top-btn {
+      flex: 1;
+      background: linear-gradient(180deg, #1f2b63 0%, #131a42 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      position: relative;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .top-btn:active { transform: scale(0.96); }
+    .top-btn.highlight {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, #4b3808 0%, #241a03 100%);
+      color: var(--gold);
+    }
+
+    .badge-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: #ff2e55;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      box-shadow: 0 0 8px #ff2e55;
+    }
+
+    /* Header Title */
+    .game-header {
+      text-align: center;
+      margin-bottom: 12px;
+      padding: 12px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.12), rgba(16, 22, 48, 0.75));
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 16px;
+    }
+
+    .year-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #070918;
+      background: linear-gradient(90deg, #ffd700, #00f0ff);
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .game-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #fff6b3, #ffd700, #ff9d00, #ffd700);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 3.5s linear infinite;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes shineText {
+      to { background-position: 200% center; }
+    }
+
+    .game-subtitle {
+      font-size: 0.82rem;
+      color: #e2e8ff;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .terms-toggle {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* User Status & Balance Strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .stat-value {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .vip-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 3px;
+      width: fit-content;
+    }
+
+    /* 3x3 Slot Machine Frame */
+    .slot-machine {
+      background: linear-gradient(180deg, #1b2459 0%, #0d1230 100%);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 0 28px rgba(255, 215, 0, 0.2), inset 0 0 20px rgba(0, 0, 0, 0.65);
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .grid-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #060816;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 215, 0, 0.25);
+    }
+
+    .cell {
+      aspect-ratio: 1 / 0.92;
+      background: radial-gradient(circle at top, #1b224a, #0b0f26);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .cell.spinning {
+      animation: cellBlur 0.12s linear infinite;
+    }
+
+    @keyframes cellBlur {
+      0% { transform: translateY(-3px); filter: blur(1px); }
+      50% { transform: translateY(3px); filter: blur(1.5px); }
+      100% { transform: translateY(-3px); filter: blur(1px); }
+    }
+
+    .cell.win-cell {
+      border-color: #ffd700;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.85), inset 0 0 12px rgba(255, 215, 0, 0.45);
+      transform: scale(1.04);
+      z-index: 2;
+    }
+
+    /* 5 Distinct Year Symbols */
+    .sym {
+      width: 84%;
+      height: 76%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      user-select: none;
+      position: relative;
+    }
+
+    /* 2023: Cool Steel Blue Pill */
+    .sym-2023 {
+      background: linear-gradient(135deg, #2b5876, #4e4376);
+      border: 2px solid #7ec8e3;
+      border-radius: 999px;
+      color: #d9f3ff;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 10px rgba(78, 67, 118, 0.5);
+    }
+
+    /* 2024: Emerald Shield */
+    .sym-2024 {
+      background: linear-gradient(135deg, #0b875b, #054a32);
+      border: 2px solid #38ef7d;
+      border-radius: 8px 8px 22px 22px;
+      color: #d4ffe6;
+      font-size: 1.18rem;
+      box-shadow: 0 4px 10px rgba(56, 239, 125, 0.35);
+    }
+
+    /* 2025: Royal Purple Hexagon-like Cut */
+    .sym-2025 {
+      background: linear-gradient(135deg, #7f00ff, #e100ff);
+      border: 2px solid #f5a6ff;
+      clip-path: polygon(14% 0%, 86% 0%, 100% 50%, 86% 100%, 14% 100%, 0% 50%);
+      color: #fff;
+      font-size: 1.18rem;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    /* 2026: Crimson Ruby Octagon */
+    .sym-2026 {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      border: 2px solid #ffd1c7;
+      clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+      color: #fff8e7;
+      font-size: 1.2rem;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.65);
+    }
+
+    /* 2027: Luxury Gold Crown Emblem (Most Expensive) */
+    .sym-2027 {
+      width: 90%;
+      height: 84%;
+      background: radial-gradient(circle at 30% 25%, #fff6b3 0%, #ffd700 38%, #d48806 85%, #7a4900 100%);
+      border: 2.5px solid #ffffff;
+      border-radius: 14px;
+      color: #2b1600;
+      font-size: 1.28rem;
+      box-shadow: 0 0 18px rgba(255, 215, 0, 0.9), inset 0 0 10px rgba(255, 255, 255, 0.85);
+      animation: luxuryGlow 2s ease-in-out infinite;
+    }
+
+    .sym-2027::before {
+      content: "👑 2027";
+      font-size: 0.62rem;
+      letter-spacing: 1px;
+      color: #5c3300;
+      margin-bottom: -2px;
+    }
+
+    @keyframes luxuryGlow {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 215, 0, 0.75); }
+      50% { box-shadow: 0 0 24px rgba(255, 240, 120, 1); }
+    }
+
+    /* Total Win Banner */
+    .win-display {
+      margin-top: 10px;
+      background: rgba(6, 8, 22, 0.9);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .win-display .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .win-display .amount {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    /* Controls: Bet, Turbo (3 Levels), Spin */
+    .controls-panel {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bet-turbo-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bet-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #090d24;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+
+    .bet-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: #233070;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bet-info {
+      text-align: center;
+      min-width: 68px;
+    }
+
+    .bet-info small {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+    }
+
+    .bet-info span {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .turbo-btn {
+      flex: 1;
+      background: linear-gradient(180deg, #1b275c, #0f1638);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .turbo-btn.t2 { border-color: #ff9d00; color: #ff9d00; }
+    .turbo-btn.t3 { border-color: #ff2e93; color: #ff2e93; box-shadow: 0 0 12px rgba(255, 46, 147, 0.4); }
+
+    .spin-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffe033 0%, #ff9900 100%);
+      color: #1f1100;
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 166, 0, 0.45);
+      transition: transform 0.12s;
+    }
+
+    .spin-btn:active { transform: scale(0.97); }
+    .spin-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .paytable-hint {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 14, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #101636;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.08rem;
+      color: var(--gold);
+    }
+
+    .close-modal {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #070a1d;
+      color: #fff;
+      font-size: 0.92rem;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ffd700, #ff9d00);
+      color: #1a1000;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* Welcome 10rb Celebration Overlay */
+    .welcome-card {
+      text-align: center;
+      background: radial-gradient(circle at top, #3d2c00, #121738 75%);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px 18px;
+      animation: popIn 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Win Tier Celebration Overlay (Big, Mega, Super, Jackpot) */
+    .win-tier-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: rgba(4, 6, 18, 0.82);
+      backdrop-filter: blur(5px);
+    }
+
+    .win-tier-overlay.active { display: flex; }
+
+    .tier-badge {
+      padding: 24px 28px;
+      border-radius: 24px;
+      max-width: 380px;
+      width: 100%;
+      animation: popIn 0.4s ease-out;
+    }
+
+    .tier-big {
+      background: linear-gradient(135deg, #0f4c81, #1b9aaa);
+      border: 3px solid #6fffe9;
+      box-shadow: 0 0 30px rgba(111, 255, 233, 0.6);
+    }
+
+    .tier-mega {
+      background: linear-gradient(135deg, #5f0f40, #9a031e);
+      border: 3px solid #ff758f;
+      box-shadow: 0 0 36px rgba(255, 117, 143, 0.75);
+    }
+
+    .tier-super {
+      background: linear-gradient(135deg, #4a00e0, #8e2de2);
+      border: 3px solid #ffd700;
+      box-shadow: 0 0 45px rgba(255, 215, 0, 0.85);
+    }
+
+    .tier-jackpot {
+      background: radial-gradient(circle, #fff3b0 0%, #ffb703 35%, #9b2226 100%);
+      border: 4px solid #ffffff;
+      box-shadow: 0 0 60px rgba(255, 215, 0, 1);
+      color: #1f0a00;
+    }
+
+    /* VIP Cards & Share Box */
+    .vip-card {
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .vip-1 { background: linear-gradient(135deg, #1e3c72, #2a5298); border-color: #6dd5ed; }
+    .vip-2 { background: linear-gradient(135deg, #134e5e, #71b280); border-color: #a8ff78; }
+    .vip-3 { background: linear-gradient(135deg, #42275a, #734b6d); border-color: #f4c4f3; }
+    .vip-4 { background: linear-gradient(135deg, #870000, #190a05); border-color: #ff5e62; }
+    .vip-5 { background: linear-gradient(135deg, #b78628, #fcc201); border-color: #fff; color: #1d1200; }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .share-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .msg-item {
+      background: #090d24;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #090d24;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255, 215, 0, 0.18);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-2027-watermark">2027</div>
+
+  <div class="app-container">
+    <!-- Top Menu -->
+    <div class="top-bar">
+      <button class="top-btn" onclick="openPlayersModal()">👥 Pemain</button>
+      <button class="top-btn" onclick="openInboxModal()">
+        ✉️ Pesan
+        <span class="badge-dot" id="msgBadge">0</span>
+      </button>
+      <button class="top-btn highlight" onclick="openWithdrawModal()">💳 Penarikan</button>
+      <button class="top-btn" onclick="openAccountModal()">👤 Akun</button>
+    </div>
+
+    <!-- Header -->
+    <div class="game-header">
+      <div class="year-pill">✨ Menyambut Tahun Baru 2027 ✨</div>
+      <h1 class="game-title">haidah akhir tahun 2026</h1>
+      <p class="game-subtitle">Putar simbol tahun keberuntunganmu menuju 2027, raih Jackpot megah & kumpulkan hadiah spesial akhir tahun!</p>
+      <span class="terms-toggle" onclick="openTermsModal()">Baca Syarat & Ketentuan Permainan</span>
+    </div>
+
+    <!-- Saldo & VIP Info -->
+    <div class="status-strip">
+      <div class="stat-card">
+        <span class="stat-label">Saldo Kredit</span>
+        <span class="stat-value" id="balanceDisplay">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Status Pemain</span>
+        <span style="font-size:0.85rem;font-weight:700;" id="playerPhoneDisplay">Belum Login</span>
+        <span class="vip-tag" id="vipBadgeDisplay" style="background:#263266;color:#cbd5ff;">VIP 0 (Gratis)</span>
+      </div>
+    </div>
+
+    <!-- 3x3 Slot Machine -->
+    <div class="slot-machine">
+      <div class="grid-3x3" id="slotGrid"></div>
+      <div class="win-display">
+        <span class="label">TOTAL WIN / KEMENANGAN</span>
+        <span class="amount" id="totalWinDisplay">0</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-panel">
+      <div class="bet-turbo-row">
+        <div class="bet-box">
+          <button class="bet-btn" onclick="changeBet(-1)">-</button>
+          <div class="bet-info">
+            <small>TARUHAN (BET)</small>
+            <span id="betDisplay">40</span>
+          </div>
+          <button class="bet-btn" onclick="changeBet(1)">+</button>
+        </div>
+
+        <button class="turbo-btn" id="turboBtn" onclick="cycleTurbo()">
+          <span>⚡ TURBO: LEVEL 1</span>
+          <small style="font-size:0.65rem;opacity:0.85;">Kecepatan Normal</small>
+        </button>
+      </div>
+
+      <button class="spin-btn" id="spinBtn" onclick="handleSpin()">SPIN</button>
+    </div>
+
+    <p class="paytable-hint" onclick="openTermsModal()" style="cursor:pointer;text-decoration:underline;">
+      Lihat Aturan Garis & Tabel Persentase Simbol (2023 – 2027)
+    </p>
+  </div>
+
+  <!-- MODAL: LOGIN / DAFTAR TANPA OTP -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="authTitle">Daftar / Masuk Akun</h3>
+        <button class="close-modal" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;">
+        Daftar cepat menggunakan Nomor HP & Kata Sandi (tanpa OTP). Pengguna baru langsung mendapatkan sambutan modal awal <b>10.000</b>!
+      </p>
+      <div class="form-group">
+        <label>Nomor HP</label>
+        <input type="tel" id="authPhone" class="form-input" placeholder="Contoh: 08123456789" />
+      </div>
+      <div class="form-group">
+        <label>Kata Sandi</label>
+        <input type="password" id="authPass" class="form-input" placeholder="Masukkan kata sandi" />
+      </div>
+      <button class="primary-btn" onclick="submitAuth()">Daftar / Masuk Sekarang</button>
+      <div id="loggedInActions" style="display:none;margin-top:12px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
+        <button class="top-btn" style="width:100%;background:#4a1525;border-color:#ff4d6d;" onclick="logoutUser()">Keluar Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAMBUTAN BONUS AWAL 10.000 -->
+  <div class="modal-overlay" id="welcomeBonusModal">
+    <div class="modal-box welcome-card">
+      <div style="font-size:2.4rem;margin-bottom:6px;">🎉🥂🎊</div>
+      <h2 style="color:var(--gold);font-size:1.3rem;margin-bottom:6px;">SELAMAT DATANG PEJUANG 2027!</h2>
+      <p style="font-size:0.85rem;color:#e5ecff;margin-bottom:14px;">
+        Akun Anda berhasil terdaftar! Klaim modal awal gratis Anda sekarang untuk mulai bermain di <b>haidah akhir tahun 2026</b>.
+      </p>
+      <div style="font-size:2rem;font-weight:900;color:var(--green);margin-bottom:16px;text-shadow:0 0 12px rgba(0,230,118,0.5);">
+        + 10.000
+      </div>
+      <button class="primary-btn" style="font-size:1.05rem;padding:14px;" onclick="claimWelcomeBonus()">🎁 AMBIL BONUS 10.000</button>
+    </div>
+  </div>
+
+  <!-- MODAL: PEMAIN (JUMLAH USER ASLI & DAFTAR JACKPOT) -->
+  <div class="modal-overlay" id="playersModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>👥 Data Pemain & Peraih Jackpot</h3>
+        <button class="close-modal" onclick="closeModal('playersModal')">✕</button>
+      </div>
+      <div style="background:linear-gradient(90deg,#1a265e,#10173d);border:1px solid var(--cyan);border-radius:12px;padding:12px;text-align:center;margin-bottom:14px;">
+        <span style="font-size:0.76rem;color:var(--text-muted);display:block;">TOTAL USER ASLI BERGABUNG & BERMAIN</span>
+        <strong style="font-size:1.6rem;color:var(--cyan);" id="realUserCount">0</strong>
+      </div>
+      <h4 style="font-size:0.86rem;color:var(--gold);margin-bottom:8px;">🏆 Daftar Peraih Jackpot (Khusus Jackpot)</h4>
+      <div id="jackpotHistoryList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PESAN (HADIAH VIP, PEMBAYARAN VIP, PENARIKAN) -->
+  <div class="modal-overlay" id="inboxModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>✉️ Kotak Pesan & Klaim Hadiah</h3>
+        <button class="close-modal" onclick="closeModal('inboxModal')">✕</button>
+      </div>
+      <div id="inboxList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PENARIKAN, VIP & BAGIKAN LINK -->
+  <div class="modal-overlay" id="withdrawModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>💳 Penarikan & Tingkatan VIP</h3>
+        <button class="close-modal" onclick="closeModal('withdrawModal')">✕</button>
+      </div>
+
+      <!-- Form Penarikan E-Wallet -->
+      <div style="background:#080c22;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:12px;margin-bottom:14px;">
+        <div style="font-size:0.8rem;margin-bottom:8px;color:var(--cyan);">
+          Level Anda: <b id="wdVipLevel">VIP 0</b> | Batas Tarik: <b id="wdLimitText">Wajib Minimal VIP 1</b>
+        </div>
+        <div class="form-group">
+          <label>Pilih E-Wallet Tujuan</label>
+          <select id="wdMethod" class="form-select">
+            <option value="DANA">DANA</option>
+            <option value="OVO">OVO</option>
+            <option value="GoPay">GoPay</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nomor E-Wallet</label>
+          <input type="tel" id="wdNumber" class="form-input" placeholder="08xxxxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label>Nominal Penarikan</label>
+          <input type="number" id="wdAmount" class="form-input" placeholder="Minimal 50000" />
+        </div>
+        <button class="primary-btn" onclick="submitWithdraw()">Ajukan Penarikan</button>
+      </div>
+
+      <!-- Fitur Bagikan Link & Penghitung Otomatis -->
+      <div style="background:#131b47;border:1px solid var(--gold);border-radius:12px;padding:12px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.86rem;color:var(--gold);">📢 Bagikan Link = Diskon VIP 50%</strong>
+          <span style="background:var(--gold);color:#000;font-weight:900;font-size:0.75rem;padding:2px 8px;border-radius:999px;">
+            Dibagikan: <span id="shareCountDisplay">0</span>/10
+          </span>
+        </div>
+        <p style="font-size:0.75rem;color:#dce3ff;margin-top:5px;" id="discountStatusText">
+          Bagikan ke 10 orang melalui tombol di bawah untuk mengaktifkan potongan harga VIP 50% secara otomatis!
+        </p>
+        <div class="share-grid">
+          <button class="share-btn" style="background:#25D366;" onclick="shareGame('WhatsApp')">WhatsApp</button>
+          <button class="share-btn" style="background:#E1306C;" onclick="shareGame('Instagram')">Instagram</button>
+          <button class="share-btn" style="background:#1877F2;" onclick="shareGame('Facebook')">Facebook</button>
+          <button class="share-btn" style="background:#555;" onclick="shareGame('Lainnya')">Lainnya</button>
+        </div>
+      </div>
+
+      <!-- Daftar 5 Tingkatan VIP -->
+      <h4 style="font-size:0.9rem;color:var(--gold);margin-bottom:8px;">👑 Pilih Tingkatan VIP (Syarat Penarikan)</h4>
+      <div id="vipListContainer"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: QRIS PERMANEN PEMBAYARAN VIP -->
+  <div class="modal-overlay" id="qrisModal">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-header">
+        <h3 id="qrisModalTitle">Pembayaran VIP via QRIS</h3>
+        <button class="close-modal" onclick="closeModal('qrisModal')">✕</button>
+      </div>
+      <p style="font-size:0.8rem;color:#dce3ff;margin-bottom:8px;">
+        Silakan unduh atau tangkap layar QRIS di bawah ini. Nominal pembayaran otomatis sesuai paket VIP pilihan Anda:
+      </p>
+      <div style="background:#fff;color:#000;border-radius:14px;padding:12px;margin:0 auto 12px;max-width:270px;">
+        <div style="font-weight:900;font-size:0.85rem;margin-bottom:6px;">QRIS RESMI PEMBAYARAN VIP</div>
+        <img id="qrisImageDisplay" src="" alt="QRIS Pembayaran" style="width:100%;border-radius:8px;display:block;border:1px solid #ddd;" />
+        <div style="margin-top:8px;font-size:0.8rem;color:#333;">Nominal Transfer Otomatis:</div>
+        <div id="qrisNominalDisplay" style="font-size:1.35rem;font-weight:900;color:#b80000;">Rp 25.000</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="top-btn" style="padding:11px;" onclick="downloadQrisImage()">⬇️ Unduh QRIS</button>
+        <button class="primary-btn" style="margin-top:0;" onclick="confirmVipPayment()">✅ Saya Sudah Bayar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SYARAT, KETENTUAN & TABEL SIMBOL -->
+  <div class="modal-overlay" id="termsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📜 Syarat, Ketentuan & Aturan Simbol</h3>
+        <button class="close-modal" onclick="closeModal('termsModal')">✕</button>
+      </div>
+      <div style="font-size:0.8rem;line-height:1.55;color:#dce3ff;">
+        <p style="margin-bottom:8px;"><b>1. Tata Letak & Garis Menang:</b> Papan 3x3 (9 kotak) memiliki <b>8 garis lurus aktif</b> (3 mendatar, 3 menurun, 2 diagonal).</p>
+        <p style="margin-bottom:8px;"><b>2. Nilai Simbol (Pola Bertingkat 1, 3, 6):</b><br/>
+          • <b>2023</b> (Dasar 10%): 3 simbol sejajar = <b>60%</b><br/>
+          • <b>2024</b> (Dasar 20%): 3 simbol sejajar = <b>120%</b><br/>
+          • <b>2025</b> (Dasar 30%): 3 simbol sejajar = <b>180%</b><br/>
+          • <b>2026</b> (Dasar 40%): 3 simbol sejajar = <b>240%</b><br/>
+          • <b>2027</b> (Dasar 100% - Mewah): 2 simbol sejajar = <b>300%</b> | 3 simbol sejajar = <b>600%</b>
+        </p>
+        <p style="margin-bottom:8px;"><b>3. Full Kolom (9 Kotak Penuh):</b> Jika semua 9 kotak terisi simbol yang sama, ke-8 garis lurus aktif dibayar semuanya sekaligus.</p>
+        <p style="margin-bottom:8px;"><b>4. Tingkatan Kemenangan:</b> Big Win, Mega Win, Super Win, dan Jackpot memiliki warna, animasi, dan efek suara yang semakin megah.</p>
+        <p><b>5. Penarikan & VIP:</b> Penarikan dilakukan ke DANA, OVO, atau GoPay sesuai batas tingkatan VIP aktif. Bagikan link ke 10 orang untuk mendapatkan diskon biaya VIP 50% secara otomatis.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY PERAYAAN KEMENANGAN (BIG / MEGA / SUPER / JACKPOT) -->
+  <div class="win-tier-overlay" id="winTierOverlay" onclick="closeWinTier()">
+    <div class="tier-badge" id="tierBadgeBox">
+      <div id="tierIcon" style="font-size:2.8rem;margin-bottom:6px;">🏆</div>
+      <h2 id="tierTitle" style="font-size:1.8rem;font-weight:900;letter-spacing:1px;">BIG WIN</h2>
+      <p id="tierSub" style="font-size:0.85rem;margin:6px 0 12px;opacity:0.9;">Selamat! Kemenangan luar biasa!</p>
+      <div id="tierAmount" style="font-size:2.1rem;font-weight:900;">+ 0</div>
+      <small style="display:block;margin-top:12px;opacity:0.8;">Ketuk layar untuk lanjut</small>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. PENGATURAN QRIS PERMANEN MILIK ANDA (TIDAK DAPAT DIUBAH PEMAIN)
+       Ganti URL di bawah ini dengan link gambar QRIS asli Anda atau nama file
+       gambar QRIS di GitHub (contoh: "qris-permanen.png").
+       ========================================================================= */
+    const PERMANENT_QRIS_IMAGE = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=QRIS-PERMANEN-HAIDAH-AKHIR-TAHUN-2026";
+
+    /* =========================================================================
+       2. KONFIGURASI SIMBOL, GARIS 3x3 & TINGKATAN VIP
+       ========================================================================= */
+    const SYMBOLS = [
+      { id: '2023', base: 0.10, minMatch: 3, weight: 32 },
+      { id: '2024', base: 0.20, minMatch: 3, weight: 26 },
+      { id: '2025', base: 0.30, minMatch: 3, weight: 20 },
+      { id: '2026', base: 0.40, minMatch: 3, weight: 14 },
+      { id: '2027', base: 1.00, minMatch: 2, weight: 8  }
+    ];
+
+    // 8 Garis lurus aktif pada grid 3x3 (index 0..8)
+    const PAYLINES = [
+      [0, 1, 2], // Mendatar atas
+      [3, 4, 5], // Mendatar tengah
+      [6, 7, 8], // Mendatar bawah
+      [0, 3, 6], // Menurun kiri
+      [1, 4, 7], // Menurun tengah
+      [2, 5, 8], // Menurun kanan
+      [0, 4, 8], // Diagonal kiri atas -> kanan bawah
+      [2, 4, 6]  // Diagonal kanan atas -> kiri bawah
+    ];
+
+    const VIP_LEVELS = [
+      { level: 1, price: 25000,  reward: 5000,  minWd: 50000, maxWd: 500000,   cls: 'vip-1' },
+      { level: 2, price: 50000,  reward: 10000, minWd: 50000, maxWd: 1000000,  cls: 'vip-2' },
+      { level: 3, price: 100000, reward: 20000, minWd: 50000, maxWd: 2000000,  cls: 'vip-3' },
+      { level: 4, price: 200000, reward: 40000, minWd: 50000, maxWd: 5000000,  cls: 'vip-4' },
+      { level: 5, price: 300000, reward: 50000, minWd: 50000, maxWd: 10000000, cls: 'vip-5' }
+    ];
+
+    const BET_OPTIONS = [40, 80, 120, 200, 400, 800, 1000, 2000];
+    let betIndex = 0;
+    let turboLevel = 1; // 1 = Normal, 2 = Cepat, 3 = Kilat
+    let isSpinning = false;
+    let selectedVipForPayment = null;
+
+    /* =========================================================================
+       3. PENYIMPANAN DATA AKUN & STATISTIK ASLI (LOCALSTORAGE)
+       ========================================================================= */
+    const DB_KEY = "haidah_2026_db_v1";
+
+    function loadDB() {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) return JSON.parse(raw);
+      return {
+        users: {},          // phone -> user object
+        currentUser: null,  // phone string
+        jackpots: []        // { phone, amount, time }
+      };
+    }
+
+    function saveDB(db) {
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+
+    function getCurrentUser() {
+      const db = loadDB();
+      if (!db.currentUser || !db.users[db.currentUser]) return null;
+      return db.users[db.currentUser];
+    }
+
+    function formatNum(n) {
+      return Math.floor(n).toLocaleString('id-ID');
+    }
+
+    function maskPhone(phone) {
+      if (!phone || phone.length < 6) return phone;
+      return phone.slice(0, 4) + "****" + phone.slice(-3);
+    }
+
+    /* =========================================================================
+       4. WEB AUDIO API (EFEK SUARA KHAS SPIN, BONUS, BIG/MEGA/SUPER/JACKPOT)
+       ========================================================================= */
+    let audioCtx = null;
+    function playTone(freqs, durations, type = 'triangle', volume = 0.22) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        let startTime = audioCtx.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, startTime);
+          gain.gain.setValueAtTime(volume, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + durations[idx]);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + durations[idx]);
+          startTime += durations[idx] * 0.82;
+        });
+      } catch (e) {}
+    }
+
+    function playSound(kind) {
+      if (kind === 'spin') playTone([260, 340], [0.06, 0.06], 'sine', 0.12);
+      if (kind === 'welcome') playTone([523, 659, 784, 1046, 1318], [0.14, 0.14, 0.14, 0.18, 0.35], 'triangle', 0.25);
+      if (kind === 'big') playTone([440, 554, 659], [0.15, 0.15, 0.3], 'triangle', 0.22);
+      if (kind === 'mega') playTone([523, 659, 784, 1046], [0.14, 0.14, 0.14, 0.35], 'sawtooth', 0.2);
+      if (kind === 'super') playTone([587, 740, 880, 1174, 1480], [0.13, 0.13, 0.13, 0.16, 0.4], 'square', 0.18);
+      if (kind === 'jackpot') {
+        playTone([523, 659, 784, 1046, 784, 1046, 1318, 1568], [0.12, 0.12, 0.12, 0.16, 0.12, 0.14, 0.18, 0.55], 'sawtooth', 0.26);
+      }
+    }
+
+    /* =========================================================================
+       5. INISIALISASI PAPAN 3x3 & TAMPILAN UI
+       ========================================================================= */
+    const defaultBoard = ['2025', '2027', '2026', '2024', '2027', '2023', '2026', '2027', '2025'];
+
+    function renderGrid(boardIds, winIndices = []) {
+      const grid = document.getElementById('slotGrid');
+      grid.innerHTML = '';
+      boardIds.forEach((id, idx) => {
+        const cell = document.createElement('div');
+        cell.className = 'cell' + (winIndices.includes(idx) ? ' win-cell' : '');
+        const symDiv = document.createElement('div');
+        symDiv.className = `sym sym-${id}`;
+        symDiv.textContent = id;
+        cell.appendChild(symDiv);
+        grid.appendChild(cell);
+      });
+    }
+
+    function updateUI() {
+      const user = getCurrentUser();
+      const balEl = document.getElementById('balanceDisplay');
+      const phoneEl = document.getElementById('playerPhoneDisplay');
+      const vipEl = document.getElementById('vipBadgeDisplay');
+      const badgeEl = document.getElementById('msgBadge');
+
+      if (!user) {
+        balEl.textContent = '0';
+        phoneEl.textContent = 'Belum Login';
+        vipEl.textContent = 'VIP 0 (Gratis)';
+        vipEl.style.background = '#263266';
+        vipEl.style.color = '#cbd5ff';
+        badgeEl.style.display = 'none';
+        return;
+      }
+
+      balEl.textContent = formatNum(user.balance);
+      phoneEl.textContent = user.phone;
+      vipEl.textContent = user.vip > 0 ? `VIP ${user.vip}` : 'VIP 0 (Gratis)';
+
+      const vipColors = ['#263266', '#2a5298', '#134e5e', '#734b6d', '#870000', '#fcc201'];
+      vipEl.style.background = vipColors[user.vip] || '#263266';
+      vipEl.style.color = user.vip === 5 ? '#1a1000' : '#ffffff';
+
+      const unclaimed = (user.messages || []).filter(m => m.reward > 0 && !m.claimed).length;
+      if (unclaimed > 0) {
+        badgeEl.style.display = 'flex';
+        badgeEl.textContent = unclaimed;
+      } else {
+        badgeEl.style.display = 'none';
+      }
+    }
+
+    function changeBet(dir) {
+      if (isSpinning) return;
+      betIndex = (betIndex + dir + BET_OPTIONS.length) % BET_OPTIONS.length;
+      document.getElementById('betDisplay').textContent = formatNum(BET_OPTIONS[betIndex]);
+    }
+
+    function cycleTurbo() {
+      turboLevel = (turboLevel % 3) + 1;
+      const btn = document.getElementById('turboBtn');
+      btn.className = 'turbo-btn' + (turboLevel > 1 ? ` t${turboLevel}` : '');
+      const labels = [
+        ['⚡ TURBO: LEVEL 1', 'Kecepatan Normal'],
+        ['⚡⚡ TURBO: LEVEL 2', 'Putaran Cepat'],
+        ['⚡⚡⚡ TURBO: LEVEL 3', 'Super Kilat']
+      ];
+      btn.innerHTML = `<span>${labels[turboLevel - 1][0]}</span><small style="font-size:0.65rem;opacity:0.85;">${labels[turboLevel - 1][1]}</small>`;
+    }
+
+    /* =========================================================================
+       6. PENDAFTARAN, LOGIN & SAMBUTAN BONUS AWAL 10.000
+       ========================================================================= */
+    function openAccountModal() {
+      const user = getCurrentUser();
+      document.getElementById('loggedInActions').style.display = user ? 'block' : 'none';
+      if (user) document.getElementById('authPhone').value = user.phone;
+      document.getElementById('authModal').classList.add('active');
+    }
+
+    function submitAuth() {
+      const phone = document.getElementById('authPhone').value.trim();
+      const pass = document.getElementById('authPass').value.trim();
+      if (phone.length < 8 || pass.length < 4) {
+        alert("Masukkan nomor HP yang valid dan kata sandi minimal 4 karakter.");
+        return;
+      }
+
+      const db = loadDB();
+      let isNew = false;
+
+      if (!db.users[phone]) {
+        // User baru daftar tanpa OTP
+        db.users[phone] = {
+          phone,
+          pass,
+          balance: 0,
+          welcomeClaimed: false,
+          vip: 0,
+          shares: 0,
+          spins: 0,
+          messages: [
+            {
+              id: Date.now(),
+              title: "Selamat Datang di haidah akhir tahun 2026!",
+              text: "Akun berhasil dibuat tanpa OTP. Mainkan spin dan kumpulkan kemenangan menuju tahun baru 2027!",
+              reward: 0,
+              claimed: true,
+              time: new Date().toLocaleString('id-ID')
+            }
+          ]
+        };
+        isNew = true;
+      } else {
+        if (db.users[phone].pass !== pass) {
+          alert("Kata sandi salah untuk nomor HP ini.");
+          return;
+        }
+      }
+
+      db.currentUser = phone;
+      saveDB(db);
+      closeModal('authModal');
+      updateUI();
+
+      // Sambutan bonus awal 10.000 saat pertama login jika belum diambil
+      const user = getCurrentUser();
+      if (isNew || !user.welcomeClaimed) {
+        playSound('welcome');
+        document.getElementById('welcomeBonusModal').classList.add('active');
+      }
+    }
+
+    function claimWelcomeBonus() {
+      const db = loadDB();
+      const user = db.users[db.currentUser];
+      if (user && !user.welcomeClaimed) {
+        user.balance += 10000;
+        user.welcomeClaimed = true;
+        user.messages.unshift({
+          id: Date.now(),
+          title: "Bonus Awal Pendaftaran Berhasil Diambil",
+          text: "Modal awal sebesar 10.000 telah ditambahkan ke saldo permainan Anda.",
+          reward: 0,
+          claimed: true,
+          time: new Date().toLocaleString('id-ID')
+        });
+        saveDB(db);
+        playSound('big');
+      }
+      closeModal('welcomeBonusModal');
+      updateUI();
+    }
+
+    function logoutUser() {
+      const db = loadDB();
+      db.currentUser = null;
+      saveDB(db);
+      closeModal('authModal');
+      updateUI();
+    }
+
+    /* =========================================================================
+       7. LOGIKA SPIN, PERHITUNGAN SIMBOL (1,3,6), FULL KOLOM & 4 TINGKAT MENANG
+       ========================================================================= */
+    function pickRandomSymbol() {
+      const totalWeight = SYMBOLS.reduce((s, item) => s + item.weight, 0);
+      let r = Math.random() * totalWeight;
+      for (const sym of SYMBOLS) {
+        if (r < sym.weight) return sym.id;
+        r -= sym.weight;
+      }
+      return '2023';
+    }
+
+    function evaluateBoard(board, bet) {
+      // Skala referensi: pada bet 40, dasar 100% bernilai 400 (10x lipat unit bet),
+      // sehingga persentase tiap simbol berskala proporsional terhadap bet * 10.
+      const scaleUnit = bet * 10;
+      let totalWin = 0;
+      const winningCells = new Set();
+
+      // Cek apakah Full Kolom (9 kotak penuh terisi simbol yang sama)
+      const isFullBoard = board.every(cell => cell === board[0]);
+
+      PAYLINES.forEach(line => {
+        const [a, b, c] = line;
+        const sA = board[a], sB = board[b], sC = board[c];
+
+        // Cek 3 simbol sejajar lurus untuk semua jenis simbol (2023 - 2027)
+        if (sA === sB && sB === sC) {
+          const symObj = SYMBOLS.find(s => s.id === sA);
+          // Pola bertingkat 1, 3, 6 -> 3 simbol = 6x nilai dasar
+          const linePct = symObj.base * 6;
+          totalWin += Math.round(scaleUnit * linePct);
+          winningCells.add(a);
+          winningCells.add(b);
+          winningCells.add(c);
+        } else {
+          // Pengecualian khusus simbol 2027: bisa menang mulai 2 simbol sejajar lurus (3x dasar = 300%)
+          if (sA === '2027' && sB === '2027') {
+            totalWin += Math.round(scaleUnit * (1.00 * 3));
+            winningCells.add(a);
+            winningCells.add(b);
+          } else if (sB === '2027' && sC === '2027') {
+            totalWin += Math.round(scaleUnit * (1.00 * 3));
+            winningCells.add(b);
+            winningCells.add(c);
+          }
+        }
+      });
+
+      return {
+        totalWin,
+        winningCells: Array.from(winningCells),
+        isFullBoard
+      };
+    }
+
+    function handleSpin() {
+      const db = loadDB();
+      const user = db.users[db.currentUser];
+      if (!user) {
+        openAccountModal();
+        return;
+      }
+      if (!user.welcomeClaimed) {
+        document.getElementById('welcomeBonusModal').classList.add('active');
+        return;
+      }
+      if (isSpinning) return;
+
+      const currentBet = BET_OPTIONS[betIndex];
+      if (user.balance < currentBet) {
+        alert("Saldo tidak mencukupi untuk taruhan ini.");
+        return;
+      }
+
+      isSpinning = true;
+      document.getElementById('spinBtn').disabled = true;
+      user.balance -= currentBet;
+      user.spins = (user.spins || 0) + 1;
+      saveDB(db);
+      updateUI();
+      playSound('spin');
+
+      // Animasi putar sel sesuai level turbo (1: 650ms, 2: 320ms, 3: 130ms)
+      const spinDurations = { 1: 650, 2: 320, 3: 130 };
+      const cells = document.querySelectorAll('#slotGrid .cell');
+      cells.forEach(c => {
+        c.classList.remove('win-cell');
+        c.classList.add('spinning');
+      });
+
+      const shuffleTimer = setInterval(() => {
+        const tempBoard = Array.from({ length: 9 }, () => pickRandomSymbol());
+        renderGrid(tempBoard);
+        document.querySelectorAll('#slotGrid .cell').forEach(c => c.classList.add('spinning'));
+      }, 75);
+
+      setTimeout(() => {
+        clearInterval(shuffleTimer);
+
+        // Hasil papan akhir (memberi peluang lebih hidup pada rentang 50-260+ spin)
+        let finalBoard = Array.from({ length: 9 }, () => pickRandomSymbol());
+        if (user.spins >= 50 && user.spins <= 260 && Math.random() < 0.22) {
+          const boostSym = Math.random() < 0.35 ? '2027' : '2026';
+          finalBoard[0] = boostSym;
+          finalBoard[1] = boostSym;
+          finalBoard[2] = boostSym;
+        }
+
+        const result = evaluateBoard(finalBoard, currentBet);
+        renderGrid(finalBoard, result.winningCells);
+
+        const freshDB = loadDB();
+        const freshUser = freshDB.users[freshDB.currentUser];
+        freshUser.balance += result.totalWin;
+
+        document.getElementById('totalWinDisplay').textContent = formatNum(result.totalWin);
+
+        // Cek 4 Tingkat Kemenangan (skala contoh bet 40: Big 400-799, Mega 800-1599, Super 1600-3199, Jackpot >= 3300)
+        const ratio = currentBet / 40;
+        const bigMin = 400 * ratio;
+        const megaMin = 800 * ratio;
+        const superMin = 1600 * ratio;
+        const jackpotMin = 3300 * ratio;
+
+        if (result.totalWin >= bigMin) {
+          let tier = 'big';
+          if (result.totalWin >= jackpotMin) tier = 'jackpot';
+          else if (result.totalWin >= superMin) tier = 'super';
+          else if (result.totalWin >= megaMin) tier = 'mega';
+
+          if (tier === 'jackpot') {
+            freshDB.jackpots.unshift({
+              phone: maskPhone(freshUser.phone),
+              amount: result.totalWin,
+              time: new Date().toLocaleString('id-ID')
+            });
+          }
+
+          showWinTierCelebration(tier, result.totalWin, result.isFullBoard);
+        }
+
+        saveDB(freshDB);
+        updateUI();
+        isSpinning = false;
+        document.getElementById('spinBtn').disabled = false;
+      }, spinDurations[turboLevel]);
+    }
+
+    function showWinTierCelebration(tier, amount, isFullBoard) {
+      const overlay = document.getElementById('winTierOverlay');
+      const box = document.getElementById('tierBadgeBox');
+      const icon = document.getElementById('tierIcon');
+      const title = document.getElementById('tierTitle');
+      const sub = document.getElementById('tierSub');
+      const amt = document.getElementById('tierAmount');
+
+      box.className = 'tier-badge tier-' + tier;
+      amt.textContent = '+ ' + formatNum(amount);
+
+      if (tier === 'big') {
+        icon.textContent = '✨';
+        title.textContent = 'BIG WIN!';
+        sub.textContent = isFullBoard ? 'FULL KOLOM 9 KOTAK!' : 'Kemenangan Besar Akhir Tahun!';
+        playSound('big');
+      } else if (tier === 'mega') {
+        icon.textContent = '🔥';
+        title.textContent = 'MEGA WIN!';
+        sub.textContent = isFullBoard ? 'FULL KOLOM MEGA!' : 'Luar Biasa! Kemenangan Berlipat!';
+        playSound('mega');
+      } else if (tier === 'super') {
+        icon.textContent = '💎';
+        title.textContent = 'SUPER WIN!';
+        sub.textContent = isFullBoard ? 'FULL KOLOM SUPER!' : 'Spektakuler Menyambut 2027!';
+        playSound('super');
+      } else {
+        icon.textContent = '👑🎆';
+        title.textContent = 'JACKPOT 2027!';
+        sub.textContent = 'KEMENANGAN TERTINGGI & TERCERAH!';
+        playSound('jackpot');
+      }
+
+      overlay.classList.add('active');
+    }
+
+    function closeWinTier() {
+      document.getElementById('winTierOverlay').classList.remove('active');
+    }
+
+    /* =========================================================================
+       8. MENU PEMAIN (JUMLAH USER ASLI & DAFTAR JACKPOT SAJA)
+       ========================================================================= */
+    function openPlayersModal() {
+      const db = loadDB();
+      const realUsersTotal = Object.keys(db.users).length;
+      document.getElementById('realUserCount').textContent = formatNum(realUsersTotal);
+
+      const listEl = document.getElementById('jackpotHistoryList');
+      if (!db.jackpots || db.jackpots.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);font-size:0.8rem;padding:16px;">Belum ada pemain yang meraih Jackpot.</p>`;
+      } else {
+        listEl.innerHTML = db.jackpots.map(j => `
+          <div class="list-row">
+            <div>
+              <strong style="color:var(--gold);">👑 ${j.phone}</strong>
+              <small style="display:block;color:var(--text-muted);font-size:0.7rem;">${j.time}</small>
+            </div>
+            <span style="color:var(--green);font-weight:800;">Jackpot +${formatNum(j.amount)}</span>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('playersModal').classList.add('active');
+    }
+
+    /* =========================================================================
+       9. FITUR PESAN (HADIAH VIP, PEMBAYARAN VIP, PENARIKAN)
+       ========================================================================= */
+    function openInboxModal() {
+      const user = getCurrentUser();
+      if (!user) return openAccountModal();
+
+      const listEl = document.getElementById('inboxList');
+      if (!user.messages || user.messages.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);font-size:0.82rem;padding:16px;">Belum ada pesan masuk.</p>`;
+      } else {
+        listEl.innerHTML = user.messages.map(m => `
+          <div class="msg-item">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+              <strong style="color:var(--gold);">${m.title}</strong>
+              <small style="color:var(--text-muted);font-size:0.68rem;">${m.time}</small>
+            </div>
+            <p style="color:#dce3ff;margin-bottom:${m.reward > 0 ? '8px' : '0'};">${m.text}</p>
+            ${m.reward > 0 ? (
+              m.claimed
+                ? `<span style="color:var(--green);font-weight:700;font-size:0.76rem;">✔ Hadiah ${formatNum(m.reward)} Sudah Diambil</span>`
+                : `<button class="primary-btn" style="padding:7px;font-size:0.8rem;" onclick="claimMessageReward(${m.id})">🎁 Ambil Hadiah VIP (+${formatNum(m.reward)})</button>`
+            ) : ''}
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('inboxModal').classList.add('active');
+    }
+
+    function claimMessageReward(msgId) {
+      const db = loadDB();
+      const user = db.users[db.currentUser];
+      const msg = user.messages.find(m => m.id === msgId);
+      if (msg && !msg.claimed && msg.reward > 0) {
+        msg.claimed = true;
+        user.balance += msg.reward;
+        saveDB(db);
+        playSound('big');
+        updateUI();
+        openInboxModal();
+      }
+    }
+
+    /* =========================================================================
+       10. PENARIKAN, 5 TINGKATAN VIP, QRIS PERMANEN & DISKON BAGIKAN 10x
+       ========================================================================= */
+    function openWithdrawModal() {
+      const user = getCurrentUser();
+      if (!user) return openAccountModal();
+
+      const curVipObj = VIP_LEVELS.find(v => v.level === user.vip);
+      document.getElementById('wdVipLevel').textContent = `VIP ${user.vip}`;
+      document.getElementById('wdLimitText').textContent = curVipObj
+        ? `${formatNum(curVipObj.minWd)} – ${formatNum(curVipObj.maxWd)}`
+        : 'Wajib Minimal VIP 1';
+
+      const shares = user.shares || 0;
+      const hasDiscount = shares >= 10;
+      document.getElementById('shareCountDisplay').textContent = shares;
+      document.getElementById('discountStatusText').innerHTML = hasDiscount
+        ? `<span style="color:var(--green);font-weight:700;">🎉 Selamat! Diskon 50% AKTIF OTOMATIS karena sudah membagikan ${shares}x!</span>`
+        : `Bagikan ke 10 orang melalui tombol di bawah untuk mengaktifkan potongan harga VIP 50% secara otomatis!`;
+
+      const container = document.getElementById('vipListContainer');
+      container.innerHTML = VIP_LEVELS.map(v => {
+        const finalPrice = hasDiscount ? Math.round(v.price * 0.5) : v.price;
+        const isOwned = user.vip >= v.level;
+        return `
+          <div class="vip-card ${v.cls}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:0.98rem;">👑 VIP ${v.level}</strong>
+              <span style="font-size:0.75rem;font-weight:800;">Hadiah VIP: +${formatNum(v.reward)}</span>
+            </div>
+            <div style="font-size:0.76rem;margin:4px 0 8px;opacity:0.95;">
+              Batas Penarikan: <b>${formatNum(v.minWd)} – ${formatNum(v.maxWd)}</b>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                ${hasDiscount ? `<small style="text-decoration:line-through;opacity:0.75;">Rp ${formatNum(v.price)}</small><br/>` : ''}
+                <strong style="font-size:0.95rem;">Rp ${formatNum(finalPrice)}</strong>
+              </div>
+              <button class="primary-btn" style="width:auto;padding:8px 12px;font-size:0.78rem;"
+                onclick="openVipQris(${v.level}, ${finalPrice})">
+                ${isOwned ? `Tingkatkan Ulang VIP ${v.level}` : `Tingkatkan VIP ${v.level}`}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('withdrawModal').classList.add('active');
+    }
+
+    function shareGame(platform) {
+      const db = loadDB();
+      const user = db.users[db.currentUser];
+      if (!user) return;
+
+      user.shares = (user.shares || 0) + 1;
+      saveDB(db);
+
+      const gameUrl = encodeURIComponent(window.location.href);
+      const shareText = encodeURIComponent("Mainkan haidah akhir tahun 2026 sekarang! Modal awal 10.000 & raih Jackpot 2027!");
+
+      let targetUrl = "";
+      if (platform === 'WhatsApp') targetUrl = `https://api.whatsapp.com/send?text=${shareText}%20${gameUrl}`;
+      else if (platform === 'Facebook') targetUrl = `https://www.facebook.com/sharer/sharer.php?u=${gameUrl}`;
+      else if (platform === 'Instagram') targetUrl = `https://www.instagram.com/`;
+      else {
+        if (navigator.share) {
+          navigator.share({ title: 'haidah akhir tahun 2026', text: decodeURIComponent(shareText), url: window.location.href }).catch(() => {});
+        }
+      }
+
+      if (targetUrl) window.open(targetUrl, '_blank');
+      openWithdrawModal();
+    }
+
+    function openVipQris(vipLevel, finalPrice) {
+      selectedVipForPayment = { vipLevel, finalPrice };
+      document.getElementById('qrisModalTitle').textContent = `Tingkatkan ke VIP ${vipLevel}`;
+      document.getElementById('qrisImageDisplay').src = PERMANENT_QRIS_IMAGE;
+      document.getElementById('qrisNominalDisplay').textContent = `Rp ${formatNum(finalPrice)}`;
+      closeModal('withdrawModal');
+      document.getElementById('qrisModal').classList.add('active');
+    }
+
+    function downloadQrisImage() {
+      const link = document.createElement('a');
+      link.href = PERMANENT_QRIS_IMAGE;
+      link.download = `QRIS-VIP-${selectedVipForPayment ? selectedVipForPayment.vipLevel : '2027'}.png`;
+      link.target = '_blank';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function confirmVipPayment() {
+      if (!selectedVipForPayment) return;
+      const db = loadDB();
+      const user = db.users[db.currentUser];
+      const vipInfo = VIP_LEVELS.find(v => v.level === selectedVipForPayment.vipLevel);
+
+      if (vipInfo.level > user.vip) user.vip = vipInfo.level;
+
+      // Kirim notifikasi pembayaran VIP & hadiah VIP ke kotak Pesan untuk diklaim
+      user.messages.unshift({
+        id: Date.now(),
+        title: `Pembayaran VIP ${vipInfo.level} Tercatat`,
+        text: `Konfirmasi pembayaran VIP ${vipInfo.level} sebesar Rp ${formatNum(selectedVipForPayment.finalPrice)} telah diterima. Silakan ambil hadiah VIP Anda di bawah ini!`,
+        reward: vipInfo.reward,
+        claimed: false,
+        time: new Date().toLocaleString('id-ID')
+      });
+
+      saveDB(db);
+      closeModal('qrisModal');
+      updateUI();
+      playSound('welcome');
+      alert(`Konfirmasi VIP ${vipInfo.level} berhasil! Buka menu Pesan di atas untuk mengambil hadiah VIP +${formatNum(vipInfo.reward)}.`);
+    }
+
+    function submitWithdraw() {
+      const db = loadDB();
+      const user = db.users[db.currentUser];
+      if (user.vip < 1) {
+        alert("Syarat penarikan: Anda harus meningkatkan minimal ke VIP 1 terlebih dahulu.");
+        return;
+      }
+
+      const vipInfo = VIP_LEVELS.find(v => v.level === user.vip);
+      const method = document.getElementById('wdMethod').value;
+      const number = document.getElementById('wdNumber').value.trim();
+      const amount = parseInt(document.getElementById('wdAmount').value, 10);
+
+      if (!number || number.length < 8) {
+        alert("Masukkan nomor e-wallet tujuan yang valid.");
+        return;
+      }
+      if (isNaN(amount) || amount < vipInfo.minWd || amount > vipInfo.maxWd) {
+        alert(`Batas penarikan untuk VIP ${user.vip} adalah ${formatNum(vipInfo.minWd)} sampai ${formatNum(vipInfo.maxWd)}.`);
+        return;
+      }
+      if (user.balance < amount) {
+        alert("Saldo Anda tidak mencukupi untuk nominal penarikan ini.");
+        return;
+      }
+
+      user.balance -= amount;
+      user.messages.unshift({
+        id: Date.now(),
+        title: `Permintaan Penarikan (${method})`,
+        text: `Penarikan sebesar ${formatNum(amount)} ke ${method} (${number}) sedang diproses.`,
+        reward: 0,
+        claimed: true,
+        time: new Date().toLocaleString('id-ID')
+      });
+
+      saveDB(db);
+      closeModal('withdrawModal');
+      updateUI();
+      alert("Permintaan penarikan berhasil dikirim! Cek detailnya di menu Pesan.");
+    }
+
+    function openTermsModal() {
+      document.getElementById('termsModal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    /* =========================================================================
+       11. ANIMASI LATAR BELAKANG PENYAMBUTAN TAHUN 2027 (KEMBANG API & KILAU)
+       ========================================================================= */
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnFirework() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * (canvas.height * 0.55);
+      const colors = ['#ffd700', '#00f0ff', '#ff2e93', '#00e676', '#ffffff'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 24; i++) {
+        const angle = (Math.PI * 2 * i) / 24;
+        const speed = 1 + Math.random() * 2.4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    setInterval(spawnFirework, 1800);
+
+    function animateBg() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.02;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) {
+          particles.splice(idx, 1);
+          return;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    // Jalankan pertama kali
+    renderGrid(defaultBoard);
+    updateUI();
+    if (!getCurrentUser()) {
+      setTimeout(() => openAccountModal(), 400);
+    }
+  </script>
+</body>
+</html>
